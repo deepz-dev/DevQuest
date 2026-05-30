@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevQuest - Arcane Conjuration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/variables.css">
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/animations.css">
+</head>
+<body>
+    <!-- Initial Dynamic Site Loader -->
+    <div id="site-loader" class="site-loader">
+        <div class="loader">
+            <div class="rune-spinner">
+                <svg viewBox="0 0 100 100" class="rune-svg">
+                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="10 5" opacity="0.5"/>
+                    <circle cx="50" cy="50" r="35" fill="none" stroke="var(--color-primary)" stroke-width="1" opacity="0.3"/>
+                    <path d="M50 15 Q 85 50 50 85 Q 15 50 50 15 Z" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
+                    <path d="M15 50 Q 50 15 85 50 Q 50 85 15 50 Z" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
+                    <circle cx="50" cy="50" r="5" fill="var(--color-primary)" filter="drop-shadow(0 0 10px var(--color-primary))"/>
+                </svg>
+            </div>
+            <div class="loading-msg gothic-text">Weaving the magical threads...</div>
+            <div class="site-progress-container">
+                <div class="site-progress-fill" id="site-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const progressEl = document.getElementById('site-progress');
+        const loaderEl = document.getElementById('site-loader');
+        let p = 0;
+        const intv = setInterval(() => {
+            p += Math.random() * 20;
+            if (p > 90) p = 90;
+            if (progressEl) progressEl.style.width = p + '%';
+        }, 150);
+        window.addEventListener('load', () => {
+            clearInterval(intv);
+            if (progressEl) progressEl.style.width = '100%';
+            setTimeout(() => {
+                if (loaderEl) {
+                    loaderEl.style.opacity = '0';
+                    setTimeout(() => loaderEl.style.display = 'none', 800);
+                }
+            }, 500);
+        });
+    </script>
+
+    <div class="ambient-glow" id="ambient-glow"></div>
+    <div class="floating-runes" id="floating-runes">
+        <div class="rune r1">☾</div><div class="rune r2">✦</div><div class="rune r3">⚝</div><div class="rune r4">☽</div>
+        <div class="rune r5">✩</div><div class="rune r6">✧</div><div class="rune r7">✺</div><div class="rune r8">✵</div>
+    </div>
+    
+    <div id="app">
+        <!-- Landing Screen -->
+        <div id="landing" class="screen active">
+            <!-- Incantation Maneuvers -->
+            <div class="incantation-maneuvers">
+                <div class="incantation-ring ir-1"></div>
+                <div class="incantation-ring ir-2"></div>
+                <div class="incantation-ring ir-3"></div>
+            </div>
+            <!-- Magic Lines and Snowflakes -->
+            <div class="magic-lines">
+                <div class="line l1"></div>
+                <div class="line l2"></div>
+                <div class="line l3"></div>
+                <div class="line l4"></div>
+            </div>
+            <div class="snowflakes" aria-hidden="true">
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+                <div class="snowflake">❅</div>
+                <div class="snowflake">❆</div>
+            </div>
+
+            <div class="landing-wrapper">
+                <!-- Pushed to extreme corners to avoid overlap -->
+                <div class="landing-floating-text t-top-left">A GitHub Visualization Tool</div>
+                <div class="landing-floating-text t-top-right">Forged by Developer Souls</div>
+                <div class="landing-floating-text t-bottom-left">Uncover Your True Class</div>
+                <div class="landing-floating-text t-bottom-right">Embark on the DevQuest</div>
+
+                <div class="runic-portal">
+                    <!-- Orbiting props physically attached to spinning rings -->
+                    <div class="portal-ring outer-ring">
+                        <div class="orbit-prop op-top">✦</div>
+                        <div class="orbit-prop op-bottom">✧</div>
+                        <div class="orbit-prop op-left">⚝</div>
+                        <div class="orbit-prop op-right">☾</div>
+                    </div>
+                    <div class="portal-ring middle-ring">
+                        <div class="orbit-prop op-top-right">✩</div>
+                        <div class="orbit-prop op-bottom-left">✹</div>
+                    </div>
+                    <div class="portal-ring inner-ring"></div>
+                    
+                    <div class="hero-content">
+                        <h1 class="gothic-title">DevQuest</h1>
+                        <div class="title-ornament">☾ ✦ ☽</div>
+                        <p class="lore-text">Offer your GitHub identity to the void to conjure your true magical form.</p>
+                        <form id="username-form">
+                            <div class="input-wrapper">
+                                <input type="text" id="username-input" placeholder="Summon username..." autocomplete="off" required>
+                            </div>
+                            <button type="submit" id="begin-btn" disabled>Name Required</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen for Searches -->
+        <div id="loading" class="screen hidden">
+            <div class="loader">
+                <div class="rune-spinner">
+                    <svg viewBox="0 0 100 100" class="rune-svg">
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="2" stroke-dasharray="10 5" opacity="0.5"/>
+                        <circle cx="50" cy="50" r="35" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1" opacity="0.3"/>
+                        <path d="M50 15 Q 85 50 50 85 Q 15 50 50 15 Z" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1.5" />
+                        <path d="M15 50 Q 50 15 85 50 Q 50 85 15 50 Z" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1.5" />
+                        <circle cx="50" cy="50" r="5" fill="var(--class-color, var(--color-primary))" filter="drop-shadow(0 0 10px var(--class-color, var(--color-primary)))"/>
+                    </svg>
+                </div>
+                <div id="loading-message" class="loading-msg gothic-text">Gathering arcane essence from the archives...</div>
+            </div>
+        </div>
+
+        <!-- Error Screen -->
+        <div id="error" class="screen hidden">
+            <div class="runic-portal error-portal">
+                <div class="portal-ring inner-ring" style="border-color: var(--color-danger)"></div>
+                <div class="hero-content">
+                    <h2 id="error-title" class="gothic-title">Summoning Failed</h2>
+                    <div class="title-ornament" style="color: var(--color-danger)">☾ ✧ ☽</div>
+                    <p id="error-desc" class="lore-text">The mystical winds hold no record of this soul.</p>
+                    <button id="retry-btn" class="gothic-btn">Return to the Void</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Screen (Massive RPG HUD) -->
+        <div id="card-screen" class="screen hidden">
+            
+            <!-- ===== STATE 1: CLOSED BOOK COVER ===== -->
+            <div id="grimoire-closed" class="grimoire-closed-wrapper">
+                <div class="grimoire-cover-book" id="grimoire-cover">
+                    <div class="cover-spine"></div>
+                    <div class="cover-face">
+                        <div class="cover-orb">✧</div>
+                        <h2 class="gothic-title" style="text-align:center; margin: 20px 0 8px; font-size: 1.8rem;">Tome of</h2>
+                        <h2 class="gothic-title" style="text-align:center; margin: 0 0 12px; font-size: 1.6rem; color: var(--color-primary);" id="cover-name">The Developer</h2>
+                        <p class="gothic-text" style="text-align:center; font-size: 0.8rem; opacity: 0.6; letter-spacing: 0.15em; margin-bottom: 50px;">A CHRONICLE OF COMMITS AND CURSES</p>
+                        <div class="cover-unseal-btn" id="unseal-btn">
+                            <span class="unseal-ring"></span>
+                            <span class="unseal-text">✦ Click to Unseal ✦</span>
+                        </div>
+                    </div>
+                    <div class="cover-pages-right"></div>
+                </div>
+            </div>
+
+            <!-- ===== STATE 2: OPEN BOOK ===== -->
+            <div id="character-card" class="grimoire-open-book hidden">
+                
+                <!-- BOOK GUTTER / SPINE -->
+                <div class="book-gutter"></div>
+
+                <!-- LEFT PAGE: Avatar + Stats -->
+                <div class="book-open-page left-page parchment-page">
+                    <div class="page-inner">
+                        <div class="page-top-bar">
+                            <button id="back-btn" class="parchment-btn">← Dispel</button>
+                            <span class="page-number">I</span>
+                            <div style="display: flex; gap: 8px;">
+                                <button id="export-btn" class="parchment-btn" title="Download Seal">💾</button>
+                                <button id="share-btn" class="parchment-btn">Copy Seal ✦</button>
+                            </div>
+                        </div>
+
+                        <div class="pg-header" style="text-align:center; margin-bottom: 10px;">
+                            <span id="level-display" class="pg-level">Lv. 1</span>
+                            <h2 id="card-name" class="gothic-title pg-name">Username</h2>
+                            <div class="class-badge" id="class-badge">Loading Class...</div>
+                        </div>
+
+                        <div class="pg-avatar-wrap">
+                            <div class="avatar-halo" id="avatar-halo"></div>
+                            <div id="avatar-container" class="avatar-container floating-avatar"></div>
+                        </div>
+                        <div class="fingerprint" id="fingerprint" style="text-align:center; margin: 4px 0 10px; font-size: 0.8rem;">Soul #0000</div>
+
+                        <!-- XP Bar -->
+                        <div class="pg-xp-section">
+                            <div class="pg-xp-label" id="xp-text">0 / 100 Essence</div>
+                            <div class="xp-bar-container organic-bar-container">
+                                <div id="xp-bar-fill" class="xp-bar-fill organic-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="pg-stats-row">
+                            <div class="pg-stat" title="Strength">
+                                <span class="stat-emoji">⚔️</span>
+                                <span class="stat-label">STR</span>
+                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-str"></div></div>
+                            </div>
+                            <div class="pg-stat" title="Intelligence">
+                                <span class="stat-emoji">🔮</span>
+                                <span class="stat-label">INT</span>
+                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-int"></div></div>
+                            </div>
+                            <div class="pg-stat" title="Wisdom">
+                                <span class="stat-emoji">📖</span>
+                                <span class="stat-label">WIS</span>
+                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-wis"></div></div>
+                            </div>
+                            <div class="pg-stat" title="Agility">
+                                <span class="stat-emoji">⚡</span>
+                                <span class="stat-label">AGI</span>
+                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-agi"></div></div>
+                            </div>
+                            <div class="pg-stat" title="Charisma">
+                                <span class="stat-emoji">✨</span>
+                                <span class="stat-label">CHA</span>
+                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-cha"></div></div>
+                            </div>
+                        </div>
+
+                        <!-- Relics + Soul Records side by side -->
+                        <div class="pg-two-col" style="margin-top: 14px;">
+                            <div class="pg-col">
+                                <h4 class="pg-col-title">Equipped Relics</h4>
+                                <div class="pg-relic">🛡️ <span>Shield of Open Source</span></div>
+                                <div class="pg-relic">📜 <span>Scroll of Refactoring</span></div>
+                            </div>
+                            <div class="pg-col-divider"></div>
+                            <div class="pg-col">
+                                <h4 class="pg-col-title">Soul Records</h4>
+                                <div class="pg-record">Acolytes: <strong id="val-followers">0</strong></div>
+                                <div class="pg-record">Grimoires: <strong id="val-repos">0</strong></div>
+                                <div class="pg-record">Age: <strong id="val-age">0 yrs</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE: Flipping page system -->
+                <div class="book-right-panel">
+
+                    <!-- Static behind page (page 3 — Runes glossary) -->
+                    <div class="book-open-page right-page parchment-page right-static">
+                        <div class="page-inner">
+                            <div class="page-top-bar">
+                                <span class="page-number" style="margin: 0 auto;">III</span>
+                            </div>
+                            <h4 class="gothic-title pg-section-title">Translation of the Runes</h4>
+                            <div class="pg-glossary">
+                                <div class="pg-gloss-row"><strong>Incantations</strong><span>Programming Languages</span></div>
+                                <div class="pg-gloss-row"><strong>Rituals</strong><span>Pull Requests</span></div>
+                                <div class="pg-gloss-row"><strong>Curses</strong><span>Open Issues & Bugs</span></div>
+                                <div class="pg-gloss-row"><strong>Acolytes</strong><span>Followers</span></div>
+                                <div class="pg-gloss-row"><strong>Grimoires</strong><span>Repositories</span></div>
+                                <div class="pg-gloss-row"><strong>Essence</strong><span>Experience Points</span></div>
+                            </div>
+                            <h4 class="gothic-title pg-section-title" style="margin-top: 20px;">Active Auras</h4>
+                            <div class="pg-aura-list">
+                                <div class="pg-aura">✨ <strong>Caffeine Resonance</strong> — Heightened coding speed in bewitching hours.</div>
+                                <div class="pg-aura">🔥 <strong>Streak Flame</strong> — Eternal fire of consistent contributions.</div>
+                                <div class="pg-aura">🛡️ <strong>Open Source Ward</strong> — Protection against merge conflicts.</div>
+                            </div>
+
+                            <h4 class="gothic-title pg-section-title" style="margin-top: 20px;">Recent Manifestations</h4>
+                            <div id="recent-manifestations" class="pg-activity-list">
+                                <div class="pg-activity-item">Searching for traces of code...</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Flipping page (page 2 front / page 2 back) -->
+                    <div class="book-flip-page" id="right-flip">
+                        
+                        <!-- FRONT: Lineage + Relics/Records + Turn btn -->
+                        <div class="flip-face flip-front parchment-page">
+                            <div class="page-inner">
+                                <div class="page-top-bar">
+                                    <span class="page-number" style="margin: 0 auto;">II</span>
+                                </div>
+                                <h4 class="gothic-title pg-section-title">Lineage & Origins</h4>
+                                <p class="pg-origin-text" id="origin-desc">Your dominant essence is X — forging you into a [Class].</p>
+                                <div id="top-languages" class="lang-tags" style="margin: 12px 0; display: flex; flex-wrap: wrap; gap: 6px;"></div>
+                                <p class="pg-passive" id="passive-bonus">✦ Passive: +20% XP from X commits</p>
+
+                                <div class="pg-divider"></div>
+
+                                <h4 class="gothic-title pg-section-title">Arcane Attributes</h4>
+                                <div class="pg-attr-mini">
+                                    <div class="pg-attr-row"><span>⚔️ Strength</span><small id="desc-str">0 commits forged</small></div>
+                                    <div class="pg-attr-row"><span>🔮 Intelligence</span><small id="desc-int">Mastered 0 incantations</small></div>
+                                    <div class="pg-attr-row"><span>📖 Wisdom</span><small id="desc-wis">0% rituals merged</small></div>
+                                    <div class="pg-attr-row"><span>⚡ Agility</span><small id="desc-agi">0 open curses</small></div>
+                                    <div class="pg-attr-row"><span>✨ Charisma</span><small id="desc-cha">0 stars collected</small></div>
+                                </div>
+
+                                <div class="page-bottom-bar">
+                                    <span></span>
+                                    <button class="turn-page-btn" id="next-page-btn">Turn Page ↷</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BACK: Attribute lore -->
+                        <div class="flip-face flip-back parchment-page">
+                            <div class="page-inner">
+                                <div class="page-top-bar">
+                                    <span class="page-number" style="margin: 0 auto;">II ✦</span>
+                                </div>
+                                <div id="soul-echo" style="font-style: italic; font-size: 0.85rem; color: #a89880; margin-bottom: 20px; text-align: center; line-height: 1.4;">Resonating with the void...</div>
+                                <h4 class="gothic-title pg-section-title">The Five Pillars</h4>
+                                <div class="pg-lore-list">
+                                    <div class="pg-lore-item">
+                                        <div class="pg-lore-heading">⚔️ Strength (STR)</div>
+                                        <p>The raw physical force of your code — the sheer volume of commits you have forged in the fires of your repositories.</p>
+                                    </div>
+                                    <div class="pg-lore-item">
+                                        <div class="pg-lore-heading">🔮 Intelligence (INT)</div>
+                                        <p>The breadth of arcane knowledge — the diversity of programming incantations you have mastered across your grimoires.</p>
+                                    </div>
+                                    <div class="pg-lore-item">
+                                        <div class="pg-lore-heading">📖 Wisdom (WIS)</div>
+                                        <p>The success of your collaborative rituals — the percentage of pull requests blessed by elder maintainers.</p>
+                                    </div>
+                                    <div class="pg-lore-item">
+                                        <div class="pg-lore-heading">⚡ Agility (AGI)</div>
+                                        <p>Your swiftness in resolving curses — a high burden of open issues weighs down your movements in the realm.</p>
+                                    </div>
+                                    <div class="pg-lore-item">
+                                        <div class="pg-lore-heading">✨ Charisma (CHA)</div>
+                                        <p>Your magnetic presence — measured by the stars that fellow travelers have bestowed upon your public grimoires.</p>
+                                    </div>
+                                </div>
+
+                                <div class="pg-divider" style="margin: 15px 0;"></div>
+                                <h4 class="gothic-title pg-section-title">Sigils of Mastery</h4>
+                                <div class="sigils-row" style="display: flex; justify-content: space-around; font-size: 1.5rem; opacity: 0.6;">
+                                    <span title="Master of Logic">🧙‍♂️</span>
+                                    <span title="Architect of Systems">🏛️</span>
+                                    <span title="Guardian of the Repo">⚔️</span>
+                                    <span title="Speaker of Tongues">🗣️</span>
+                                </div>
+                                <div class="page-bottom-bar">
+                                    <button class="turn-page-btn" id="prev-page-btn">↶ Turn Back</button>
+                                    <span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- end .book-right-panel -->
+            </div><!-- end #character-card -->
+
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script type="module" src="scripts/main.js"></script>
+    <script>
+        // ── PAGE FLIP ──────────────────────────────────────────────
+        const rightFlip = document.getElementById('right-flip');
+        const charCard  = document.getElementById('character-card');
+        
+        document.getElementById('next-page-btn').addEventListener('click', () => {
+            rightFlip.classList.add('flipped');
+            charCard.classList.add('is-flipped');
+        });
+        
+        document.getElementById('prev-page-btn').addEventListener('click', () => {
+            rightFlip.classList.remove('flipped');
+            charCard.classList.remove('is-flipped');
+        });
+
+        // ── GRIMOIRE OPEN/CLOSE ────────────────────────────────────
+        const grimoireClosed = document.getElementById('grimoire-closed');
+        const grimoireOpen   = document.getElementById('character-card');
+        const coverName      = document.getElementById('cover-name');
+        const usernameInput  = document.getElementById('github-username');
+
+        document.getElementById('unseal-btn').addEventListener('click', () => {
+            grimoireClosed.classList.add('unsealing');
+            setTimeout(() => {
+                grimoireClosed.classList.add('hidden');
+                grimoireOpen.classList.remove('hidden');
+                grimoireOpen.classList.add('opening');
+                setTimeout(() => grimoireOpen.classList.remove('opening'), 800);
+            }, 600);
+        });
+
+        document.getElementById('back-btn').addEventListener('click', () => {
+            grimoireOpen.classList.add('hidden');
+            grimoireClosed.classList.remove('hidden', 'unsealing');
+            rightFlip.classList.remove('flipped');
+        });
+
+        // Observer: reset on card screen shown
+        const cardScreen = document.getElementById('card-screen');
+        const observer = new MutationObserver(() => {
+            if (!cardScreen.classList.contains('hidden')) {
+                grimoireClosed.classList.remove('hidden', 'unsealing');
+                grimoireOpen.classList.add('hidden');
+                rightFlip.classList.remove('flipped');
+                const cardNameEl = document.getElementById('card-name');
+                if (usernameInput && usernameInput.value) {
+                    coverName.textContent = usernameInput.value;
+                } else if (cardNameEl && cardNameEl.textContent !== 'Username') {
+                    coverName.textContent = cardNameEl.textContent;
+                }
+            }
+        });
+        observer.observe(cardScreen, { attributes: true });
+    </script>
+</body>
+</html>

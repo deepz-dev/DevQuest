@@ -1,0 +1,131 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;display:flex;flex-direction:column;gap:16px}
+.folder{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.folder-header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.folder-name{font-size:13px;font-weight:500;color:var(--color-text-primary);font-family:var(--font-mono)}
+.folder-desc{font-size:11px;color:var(--color-text-tertiary);margin-left:auto}
+.file-row{display:grid;grid-template-columns:200px 1fr;gap:0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.file-row:last-child{border:none}
+.file-name{font-size:12px;font-family:var(--font-mono);color:var(--color-text-secondary);padding:10px 14px;border-right:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);display:flex;align-items:flex-start;gap:6px;word-break:break-all}
+.file-indent{color:var(--color-text-tertiary);flex-shrink:0}
+.file-info{padding:10px 14px;display:flex;flex-direction:column;gap:5px}
+.file-role{font-size:13px;color:var(--color-text-primary);line-height:1.5}
+.file-details{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.ftag{font-size:11px;padding:2px 8px;border-radius:99px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary);background:var(--color-background-secondary)}
+.ftag.concept{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.ftag.warn{background:var(--color-background-warning);color:var(--color-text-warning);border-color:var(--color-border-warning)}
+</style>
+
+<div class="root">
+
+<div class="folder">
+  <div class="folder-header">
+    <span style="font-size:14px">📁</span>
+    <span class="folder-name">devquest/</span>
+    <span class="folder-desc">project root</span>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>index.html</div>
+    <div class="file-info">
+      <div class="file-role">The only HTML file. Contains the landing screen markup, the loading screen markup, and the card screen markup — all three "pages" live here as separate divs. JS shows/hides them. No page reloads.</div>
+      <div class="file-details"><span class="ftag concept">single-page app</span><span class="ftag concept">DOM structure</span><span class="ftag warn">no framework needed</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">└─</span>README.md</div>
+    <div class="file-info">
+      <div class="file-role">What the project is, how to run it, live demo link, screenshot. This is the first thing a recruiter reads on GitHub — treat it as a cover letter.</div>
+      <div class="file-details"><span class="ftag">portfolio presentation</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="folder">
+  <div class="folder-header">
+    <span style="font-size:14px">📁</span>
+    <span class="folder-name">styles/</span>
+    <span class="folder-desc">all CSS — split by concern</span>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>variables.css</div>
+    <div class="file-info">
+      <div class="file-role">CSS custom properties only. Colours, font sizes, spacing values, class-specific accent colours (--mage-color, --warrior-color etc), border radius, transition durations. Every other CSS file imports from here. Change a colour once, it updates everywhere.</div>
+      <div class="file-details"><span class="ftag concept">design tokens</span><span class="ftag concept">CSS variables</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>layout.css</div>
+    <div class="file-info">
+      <div class="file-role">Page-level layout only — the landing hero centering, the card page grid, the stats panel below the card. No colours. No component details. Just where things sit on screen, including all media queries for mobile.</div>
+      <div class="file-details"><span class="ftag concept">flexbox / grid</span><span class="ftag concept">responsive design</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>components.css</div>
+    <div class="file-info">
+      <div class="file-role">Visual styling for every reusable piece — the card container, stat bars, class badge, item slots, XP bar, input field, button states. These are the building blocks. Layout.css arranges them; components.css styles them.</div>
+      <div class="file-details"><span class="ftag concept">component styling</span><span class="ftag">BEM naming helps here</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">└─</span>animations.css</div>
+    <div class="file-info">
+      <div class="file-role">All @keyframes definitions and the classes that apply them. Card slide-in, stat bar fill, avatar layer fade, class typewriter effect, XP glow pulse. Keeping this separate means you can kill all animations in one line for testing.</div>
+      <div class="file-details"><span class="ftag concept">@keyframes</span><span class="ftag concept">CSS transitions</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="folder">
+  <div class="folder-header">
+    <span style="font-size:14px">📁</span>
+    <span class="folder-name">scripts/</span>
+    <span class="folder-desc">all JS — pure separation of concerns</span>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>main.js</div>
+    <div class="file-info">
+      <div class="file-role">The orchestrator. Listens for the form submit event, calls githubApi.js to fetch, calls xpEngine.js and classEngine.js to process, calls avatarGen.js to build the SVG, calls renderer.js to put it all on screen. Imports every other module. Has zero business logic of its own — it just connects the pieces.</div>
+      <div class="file-details"><span class="ftag concept">event listeners</span><span class="ftag concept">async/await</span><span class="ftag concept">module imports</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>githubApi.js</div>
+    <div class="file-info">
+      <div class="file-role">All fetch() calls to GitHub. Three functions: fetchUser(username), fetchRepos(username), fetchEvents(username). Returns plain JS objects. Throws typed errors (UserNotFoundError, RateLimitError) so main.js can show the right message. No DOM touching allowed in this file.</div>
+      <div class="file-details"><span class="ftag concept">fetch API</span><span class="ftag concept">async/await</span><span class="ftag concept">error handling</span><span class="ftag concept">REST API</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>xpEngine.js</div>
+    <div class="file-info">
+      <div class="file-role">Pure functions only — no fetch, no DOM. Takes the raw data objects from githubApi.js and returns { totalXP, level, xpIntoLevel, xpForNextLevel, statSTR, statINT, statWIS, statAGI, statCHA }. Every calculation is a named function you can test independently.</div>
+      <div class="file-details"><span class="ftag concept">pure functions</span><span class="ftag concept">data transformation</span><span class="ftag warn">no side effects</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>classEngine.js</div>
+    <div class="file-info">
+      <div class="file-role">Takes the language map (object of language → byte count) from repos data and returns { className, classKey, accentColor, passiveBonus, description }. One function: determineClass(languageMap). Thresholds are defined as a config object at the top of the file — easy to tune.</div>
+      <div class="file-details"><span class="ftag concept">data mapping</span><span class="ftag concept">config-driven logic</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">├─</span>avatarGen.js</div>
+    <div class="file-info">
+      <div class="file-role">Takes a username string, runs it through djb2 hash, slices the result into attribute indices, returns a complete SVG string with all layers composed. One function: generateAvatar(username, classKey). The classKey controls armor colour. Returns a string, never touches DOM.</div>
+      <div class="file-details"><span class="ftag concept">hash function</span><span class="ftag concept">SVG generation</span><span class="ftag concept">deterministic output</span></div>
+    </div>
+  </div>
+  <div class="file-row">
+    <div class="file-name"><span class="file-indent">└─</span>renderer.js</div>
+    <div class="file-info">
+      <div class="file-role">The only file allowed to touch the DOM directly. Takes the fully computed data object and updates every element on screen. renderCard(data), renderStats(data), showLoadingMessage(msg), showError(type), showScreen(name). All querySelector calls live here and only here.</div>
+      <div class="file-details"><span class="ftag concept">DOM manipulation</span><span class="ftag concept">separation of concerns</span><span class="ftag warn">single responsibility</span></div>
+    </div>
+  </div>
+</div>
+
+</div>

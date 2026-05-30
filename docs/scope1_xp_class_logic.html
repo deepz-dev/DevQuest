@@ -1,0 +1,195 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;display:flex;flex-direction:column;gap:16px}
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.sec-header{padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.sec-sub{font-size:12px;color:var(--color-text-tertiary);margin-top:2px}
+.sec-body{padding:14px}
+
+.formula-block{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-family:var(--font-mono);font-size:12px;color:var(--color-text-primary);line-height:1.8;margin-bottom:10px;border-left:2px solid var(--color-border-info)}
+
+.stat-table{width:100%;border-collapse:collapse}
+.stat-table th{font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);padding:6px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-tertiary)}
+.stat-table td{font-size:12px;padding:8px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;color:var(--color-text-secondary);line-height:1.5}
+.stat-table tr:last-child td{border:none}
+.stat-name{font-weight:500;color:var(--color-text-primary);font-family:var(--font-mono)}
+.stat-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+
+.class-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.class-card{border-radius:var(--border-radius-md);padding:10px 12px;border:0.5px solid var(--color-border-tertiary)}
+.class-name{font-size:13px;font-weight:500;margin-bottom:4px}
+.class-trigger{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px;font-family:var(--font-mono)}
+.class-bonus{font-size:11px;color:var(--color-text-tertiary);line-height:1.4}
+
+.level-row{display:grid;grid-template-columns:80px 1fr 120px;gap:8px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);align-items:center;font-size:12px}
+.level-row:last-child{border:none}
+.level-num{font-weight:500;color:var(--color-text-primary);font-family:var(--font-mono)}
+.level-bar-wrap{height:6px;background:var(--color-border-tertiary);border-radius:3px;overflow:hidden}
+.level-bar{height:100%;border-radius:3px;background:var(--color-text-info)}
+.level-xp{color:var(--color-text-tertiary);text-align:right}
+
+.note{font-size:12px;color:var(--color-text-secondary);background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 12px;line-height:1.5;margin-top:8px}
+</style>
+
+<div class="root">
+
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-title">The 5 stats — what each one measures and how</div>
+    <div class="sec-sub">All values normalised to 0–100 for display</div>
+  </div>
+  <div class="sec-body">
+    <table class="stat-table">
+      <tr>
+        <th>Stat</th><th>Meaning</th><th>Raw data source</th><th>Formula</th>
+      </tr>
+      <tr>
+        <td><span class="stat-name"><span class="stat-dot" style="background:#D85A30"></span>STR</span></td>
+        <td>Commit volume — how much you build</td>
+        <td>PushEvents count in last 90 days</td>
+        <td>min(pushEvents.length / 0.9, 100) — 90 pushes = 100 STR</td>
+      </tr>
+      <tr>
+        <td><span class="stat-name"><span class="stat-dot" style="background:#534AB7"></span>INT</span></td>
+        <td>Language breadth — how versatile you are</td>
+        <td>Unique languages across non-forked repos</td>
+        <td>min(uniqueLanguages * 10, 100) — 10 languages = 100 INT</td>
+      </tr>
+      <tr>
+        <td><span class="stat-name"><span class="stat-dot" style="background:#1D9E75"></span>WIS</span></td>
+        <td>PR quality — how well you collaborate</td>
+        <td>PullRequestEvents — merged vs total</td>
+        <td>mergedPRs / totalPRs * 100. No PRs = 50 (neutral)</td>
+      </tr>
+      <tr>
+        <td><span class="stat-name"><span class="stat-dot" style="background:#D4537E"></span>AGI</span></td>
+        <td>Responsiveness — how clean you keep your repos</td>
+        <td>Sum of open_issues_count across repos</td>
+        <td>max(0, 100 - (totalOpenIssues / nonForkRepos.length * 5))</td>
+      </tr>
+      <tr>
+        <td><span class="stat-name"><span class="stat-dot" style="background:#378ADD"></span>CHA</span></td>
+        <td>Influence — how much others value your work</td>
+        <td>Sum of stargazers_count + followers * 2</td>
+        <td>min(Math.log10(totalStars + followers*2 + 1) / Math.log10(5000) * 100, 100)</td>
+      </tr>
+    </table>
+    <div class="note">CHA uses a logarithmic scale because stars are exponential — torvalds has 200k+, a beginner has 0. Log scale makes both meaningful. A developer with 50 stars still gets ~40 CHA, not 0.</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-title">XP formula — full calculation</div>
+    <div class="sec-sub">Run once after all API calls complete</div>
+  </div>
+  <div class="sec-body">
+    <div class="formula-block">
+baseXP = (pushEvents * 10)
+       + (mergedPRs * 50)
+       + (closedIssues * 25)
+       + (totalStars * 2)
+       + (totalForks * 15)
+       + (followers * 5)
+
+streakBonus = streakDays >= 30 ? 2.0
+            : streakDays >= 7  ? 1.5
+            : streakDays >= 3  ? 1.2
+            : 1.0
+
+accountAgeBonus = Math.min(yearsOnGitHub * 0.05 + 1, 1.5)
+
+totalXP = Math.floor(baseXP * streakBonus * accountAgeBonus)</div>
+    <div class="note">The streak is approximated from the events API — count consecutive days that have at least one PushEvent. It's not perfect (private commits are invisible) but it's honest. State this in your README.</div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-title">Level calculation</div>
+    <div class="sec-sub">Exponential curve — early levels fast, later levels hard</div>
+  </div>
+  <div class="sec-body">
+    <div class="formula-block">
+xpForLevel(n) = Math.floor(100 * Math.pow(n, 1.5))
+
+level 1  → 100 XP
+level 5  → 1,118 XP
+level 10 → 3,162 XP
+level 20 → 8,944 XP
+level 50 → 35,355 XP
+
+function getLevel(totalXP) {
+  let level = 1;
+  while (xpForLevel(level + 1) <= totalXP) level++;
+  return level;
+}</div>
+    <div style="margin-top:10px">
+      <div class="level-row" style="font-weight:500;color:var(--color-text-tertiary)"><div>Level</div><div>XP required</div><div>% of max shown</div></div>
+      <div class="level-row"><div class="level-num">Lv. 1</div><div class="level-bar-wrap"><div class="level-bar" style="width:2%"></div></div><div class="level-xp">100 XP</div></div>
+      <div class="level-row"><div class="level-num">Lv. 5</div><div class="level-bar-wrap"><div class="level-bar" style="width:5%"></div></div><div class="level-xp">1,118 XP</div></div>
+      <div class="level-row"><div class="level-num">Lv. 10</div><div class="level-bar-wrap"><div class="level-bar" style="width:12%"></div></div><div class="level-xp">3,162 XP</div></div>
+      <div class="level-row"><div class="level-num">Lv. 20</div><div class="level-bar-wrap"><div class="level-bar" style="width:30%"></div></div><div class="level-xp">8,944 XP</div></div>
+      <div class="level-row"><div class="level-num">Lv. 50</div><div class="level-bar-wrap"><div class="level-bar" style="width:80%"></div></div><div class="level-xp">35,355 XP</div></div>
+      <div class="level-row"><div class="level-num">Lv. 100</div><div class="level-bar-wrap"><div class="level-bar" style="width:100%"></div></div><div class="level-xp">100,000 XP</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="sec-header">
+    <div class="sec-title">Class determination — all 6 classes</div>
+    <div class="sec-sub">Runs on language frequency map built from non-forked repos</div>
+  </div>
+  <div class="sec-body">
+    <div class="formula-block">
+languageMap = repos
+  .filter(r => !r.fork)
+  .reduce((acc, r) => {
+    if (r.language) acc[r.language] = (acc[r.language] || 0) + 1;
+    return acc;
+  }, {})
+
+dominantLanguage = Object.entries(languageMap)
+  .sort((a, b) => b[1] - a[1])[0][0]
+
+dominantPct = languageMap[dominantLanguage] / nonForkRepos.length</div>
+    <div class="class-grid" style="margin-top:10px">
+      <div class="class-card" style="border-top:3px solid #534AB7">
+        <div class="class-name" style="color:#3C3489">Frontend Mage</div>
+        <div class="class-trigger">JS or CSS or HTML > 40%</div>
+        <div class="class-bonus">Passive: descriptions use "spellcasting" language. Accent colour purple.</div>
+      </div>
+      <div class="class-card" style="border-top:3px solid #1D9E75">
+        <div class="class-name" style="color:#085041">Backend Warrior</div>
+        <div class="class-trigger">Python or Go or Java or Ruby > 35%</div>
+        <div class="class-bonus">Passive: "forged in the server fires." Accent colour teal.</div>
+      </div>
+      <div class="class-card" style="border-top:3px solid #BA7517">
+        <div class="class-name" style="color:#633806">Data Shaman</div>
+        <div class="class-trigger">Python > 35% AND repos contain "data" or "ml" in name</div>
+        <div class="class-bonus">Accent colour amber. Overrides Backend Warrior if triggered.</div>
+      </div>
+      <div class="class-card" style="border-top:3px solid #888780">
+        <div class="class-name" style="color:#444441">Systems Knight</div>
+        <div class="class-trigger">Rust or C or C++ > 25%</div>
+        <div class="class-bonus">Rarest class. Accent colour gray. Passive: "commands the machine directly."</div>
+      </div>
+      <div class="class-card" style="border-top:3px solid #378ADD">
+        <div class="class-name" style="color:#0C447C">DevOps Paladin</div>
+        <div class="class-trigger">Dominant language is Shell or YAML or Dockerfile</div>
+        <div class="class-bonus">Accent colour blue. "Guards the infrastructure."</div>
+      </div>
+      <div class="class-card" style="border-top:3px solid #D4537E">
+        <div class="class-name" style="color:#72243E">Fullstack Wanderer</div>
+        <div class="class-trigger">No language > 30% — truly mixed</div>
+        <div class="class-bonus">Default fallback. Accent colour pink. "Walks all paths."</div>
+      </div>
+    </div>
+    <div class="note" style="margin-top:10px">Check classes in this order: Data Shaman → Systems Knight → DevOps Paladin → Frontend Mage → Backend Warrior → Fullstack Wanderer. Order matters — Data Shaman is a Python subtype that must be checked before the generic Python check.</div>
+  </div>
+</div>
+
+</div>

@@ -1,0 +1,132 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;display:flex;flex-direction:column;gap:16px}
+.api-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.api-header{padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:10px}
+.method{font-size:11px;font-weight:500;padding:3px 8px;border-radius:4px;background:#E1F5EE;color:#085041;font-family:var(--font-mono)}
+.endpoint{font-size:13px;font-family:var(--font-mono);color:var(--color-text-primary)}
+.api-desc{font-size:12px;color:var(--color-text-tertiary);margin-left:auto}
+.api-body{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.api-col{padding:12px 14px}
+.api-col:first-child{border-right:0.5px solid var(--color-border-tertiary)}
+.col-label{font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:8px}
+.field-row{display:flex;align-items:flex-start;gap:8px;padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.field-row:last-child{border:none}
+.field-key{font-size:12px;font-family:var(--font-mono);color:var(--color-text-info);min-width:140px;flex-shrink:0;line-height:1.5}
+.field-use{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.used-badge{font-size:10px;padding:1px 6px;border-radius:99px;flex-shrink:0;margin-left:auto}
+.u-yes{background:#E1F5EE;color:#085041}
+.u-no{background:var(--color-background-secondary);color:var(--color-text-tertiary)}
+
+.note-box{background:var(--color-background-secondary);border-left:2px solid var(--color-border-warning);padding:8px 12px;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin:10px 14px}
+.note-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.rate-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center}
+.rate-num{font-size:20px;font-weight:500;color:var(--color-text-primary)}
+.rate-label{font-size:11px;color:var(--color-text-tertiary);margin-top:2px}
+</style>
+
+<div class="root">
+
+<div class="api-card">
+  <div class="api-header">
+    <span class="method">GET</span>
+    <span class="endpoint">api.github.com/users/:username</span>
+    <span class="api-desc">Call #1 — user profile</span>
+  </div>
+  <div class="api-body">
+    <div class="api-col">
+      <div class="col-label">Fields we use</div>
+      <div class="field-row"><span class="field-key">login</span><span class="field-use">Display name on card</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">public_repos</span><span class="field-use">Base for INT stat calculation</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">followers</span><span class="field-use">Part of CHA stat</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">created_at</span><span class="field-use">Account age → XP multiplier</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">avatar_url</span><span class="field-use">Not used — we generate our own avatar</span><span class="used-badge u-no">skip</span></div>
+      <div class="field-row"><span class="field-key">bio</span><span class="field-use">Could show in stats panel optionally</span><span class="used-badge u-no">optional</span></div>
+    </div>
+    <div class="api-col">
+      <div class="col-label">What it tells us</div>
+      <div class="field-row"><span class="field-use" style="line-height:1.6">This call answers: does this user exist? How long have they been on GitHub? How many repos do they have? How many people follow them? It's cheap — one call, instant, never rate-limited in isolation.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="api-card">
+  <div class="api-header">
+    <span class="method">GET</span>
+    <span class="endpoint">api.github.com/users/:username/repos?per_page=100</span>
+    <span class="api-desc">Call #2 — repo list</span>
+  </div>
+  <div class="api-body">
+    <div class="api-col">
+      <div class="col-label">Fields we use</div>
+      <div class="field-row"><span class="field-key">language</span><span class="field-use">Primary language per repo — aggregated for class</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">stargazers_count</span><span class="field-use">Summed across all repos → CHA stat</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">forks_count</span><span class="field-use">Signals repo impact → bonus XP</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">size</span><span class="field-use">Repo size in KB — rough proxy for STR</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">open_issues_count</span><span class="field-use">Proxy for AGI — fewer open = more responsive</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">fork</span><span class="field-use">Filter out forks — only count owned repos</span><span class="used-badge u-yes">used</span></div>
+    </div>
+    <div class="api-col">
+      <div class="col-label">What it tells us</div>
+      <div class="field-row"><span class="field-use" style="line-height:1.6">This is the richest call. Returns up to 100 repos. From this we can build the language frequency map (count how many repos use each language), total stars, total forks, and average issue load. This single call drives the class engine and 4 of 5 stats.</span></div>
+      <div class="field-row" style="margin-top:8px"><span class="field-use" style="line-height:1.6;color:var(--color-text-warning)">Important: filter out repos where fork === true before any calculation. Forked repos skew the language map — you didn't write that code.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="api-card">
+  <div class="api-header">
+    <span class="method">GET</span>
+    <span class="endpoint">api.github.com/users/:username/events?per_page=100</span>
+    <span class="api-desc">Call #3 — recent activity</span>
+  </div>
+  <div class="api-body">
+    <div class="api-col">
+      <div class="col-label">Event types we care about</div>
+      <div class="field-row"><span class="field-key">PushEvent</span><span class="field-use">Commit activity → STR stat + XP base</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">PullRequestEvent</span><span class="field-use">action="closed" + merged=true → WIS</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">IssuesEvent</span><span class="field-use">action="closed" → AGI points</span><span class="used-badge u-yes">used</span></div>
+      <div class="field-row"><span class="field-key">WatchEvent</span><span class="field-use">Starring repos — skip, not relevant</span><span class="used-badge u-no">skip</span></div>
+      <div class="field-row"><span class="field-key">ForkEvent</span><span class="field-use">Skip — not a contribution signal</span><span class="used-badge u-no">skip</span></div>
+    </div>
+    <div class="api-col">
+      <div class="col-label">What it tells us</div>
+      <div class="field-row"><span class="field-use" style="line-height:1.6">The last 90 days of public activity. From PushEvents we count commits and calculate streak (consecutive days with at least one push). From PullRequestEvents we calculate merge rate. This drives the activity log feature — format each event as RPG flavour text for the breakdown panel.</span></div>
+    </div>
+  </div>
+  <div class="note-box">
+    <div class="note-text">The events API only returns public events from the last 90 days. Private repo commits are invisible. That's fine — we frame it as "your public quest log." Users understand.</div>
+  </div>
+</div>
+
+<div class="api-card">
+  <div class="api-header">
+    <span style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Rate limits — the one real constraint</span>
+  </div>
+  <div class="rate-grid">
+    <div class="rate-card">
+      <div class="rate-num">60</div>
+      <div class="rate-label">requests/hour unauthenticated</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-num">3</div>
+      <div class="rate-label">calls per username lookup</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-num">20</div>
+      <div class="rate-label">lookups before hitting limit</div>
+    </div>
+    <div class="rate-card">
+      <div class="rate-num">403</div>
+      <div class="rate-label">status code when limit hit</div>
+    </div>
+  </div>
+  <div class="note-box">
+    <div class="note-text">For a portfolio project, 20 lookups/hour is perfectly fine. Cache the API response in sessionStorage keyed by username — so refreshing the page or clicking "try another" on the same name doesn't eat a request. Show a friendly "API rate limit reached — try again in an hour" message on 403.</div>
+  </div>
+</div>
+
+</div>

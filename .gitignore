@@ -1,0 +1,19 @@
+# Python temporary/cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local scratch scripts
+scratch.py
+
+# Editor and OS settings
+.vscode/
+.idea/
+*.suo
+*.user
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini

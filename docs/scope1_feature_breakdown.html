@@ -1,0 +1,215 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:1rem 0;display:flex;flex-direction:column;gap:12px}
+.feature{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.f-header{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;user-select:none}
+.f-header:hover{background:var(--color-background-secondary)}
+.f-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.f-title{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.f-sub{font-size:12px;color:var(--color-text-tertiary);margin-top:1px}
+.f-chevron{font-size:12px;color:var(--color-text-tertiary);transition:transform .2s}
+.f-chevron.open{transform:rotate(90deg)}
+.f-body{display:none;padding:0 16px 14px;display:flex;flex-direction:column;gap:10px}
+.f-body.closed{display:none}
+.divider{height:0.5px;background:var(--color-border-tertiary);margin:0 -16px}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.detail-label{font-size:10px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);margin-bottom:6px}
+.detail-item{font-size:12px;color:var(--color-text-secondary);padding:3px 0;line-height:1.5;display:flex;gap:6px;align-items:flex-start}
+.di-dot{width:4px;height:4px;border-radius:50%;background:var(--color-text-tertiary);flex-shrink:0;margin-top:5px}
+
+.state-row{display:flex;gap:8px;flex-wrap:wrap}
+.state-pill{font-size:11px;padding:3px 10px;border-radius:99px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.pill-in{background:var(--color-background-info);color:var(--color-text-info);border-color:var(--color-border-info)}
+.pill-ok{background:var(--color-background-success);color:var(--color-text-success);border-color:var(--color-border-success)}
+.pill-err{background:var(--color-background-danger);color:var(--color-text-danger);border-color:var(--color-border-danger)}
+.pill-warn{background:var(--color-background-warning);color:var(--color-text-warning);border-color:var(--color-border-warning)}
+
+.anim-row{display:flex;flex-direction:column;gap:5px}
+.anim-item{font-size:12px;color:var(--color-text-secondary);display:grid;grid-template-columns:120px 1fr;gap:8px}
+.anim-key{font-weight:500;color:var(--color-text-primary);font-size:12px}
+</style>
+
+<div class="root">
+
+<div class="feature">
+  <div class="f-header" onclick="toggle(this)">
+    <div class="f-num" style="background:#E1F5EE;color:#085041">1</div>
+    <div><div class="f-title">Landing screen</div><div class="f-sub">First thing the user sees</div></div>
+    <span class="f-chevron open">›</span>
+  </div>
+  <div class="f-body">
+    <div class="divider" style="margin-bottom:10px"></div>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">What's on screen</div>
+        <div class="detail-item"><div class="di-dot"></div>DevQuest logo + tagline ("Turn your GitHub into an RPG character")</div>
+        <div class="detail-item"><div class="di-dot"></div>Single text input: "Enter a GitHub username"</div>
+        <div class="detail-item"><div class="di-dot"></div>"Begin Quest" button</div>
+        <div class="detail-item"><div class="di-dot"></div>Subtle background — dark theme, maybe a faint grid or stars</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Interactions</div>
+        <div class="detail-item"><div class="di-dot"></div>Typing in input enables the button</div>
+        <div class="detail-item"><div class="di-dot"></div>Enter key submits (same as clicking button)</div>
+        <div class="detail-item"><div class="di-dot"></div>Button click triggers the fetch sequence</div>
+        <div class="detail-item"><div class="di-dot"></div>URL param ?user=torvalds auto-fills and auto-submits</div>
+      </div>
+    </div>
+    <div class="detail-card" style="background:var(--color-background-secondary)">
+      <div class="detail-label">States</div>
+      <div class="state-row">
+        <span class="state-pill">Empty — button disabled</span>
+        <span class="state-pill">Typing — button enabled</span>
+        <span class="state-pill pill-in">Submitted — transition to loading</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feature">
+  <div class="f-header" onclick="toggle(this)">
+    <div class="f-num" style="background:#E6F1FB;color:#0C447C">2</div>
+    <div><div class="f-title">Loading sequence</div><div class="f-sub">While GitHub API is being called</div></div>
+    <span class="f-chevron">›</span>
+  </div>
+  <div class="f-body closed">
+    <div class="divider" style="margin-bottom:10px"></div>
+    <div class="detail-card" style="background:var(--color-background-secondary);margin-bottom:8px">
+      <div class="detail-label">Message sequence — shown one by one, timed</div>
+      <div class="anim-row">
+        <div class="anim-item"><span class="anim-key">0.0s</span><span>"Scanning commit history..."</span></div>
+        <div class="anim-item"><span class="anim-key">0.8s</span><span>"Analysing language stack..."</span></div>
+        <div class="anim-item"><span class="anim-key">1.6s</span><span>"Determining your class..."</span></div>
+        <div class="anim-item"><span class="anim-key">2.4s</span><span>"Forging your equipment..."</span></div>
+        <div class="anim-item"><span class="anim-key">API done</span><span>Transition to card reveal</span></div>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">What's happening underneath</div>
+        <div class="detail-item"><div class="di-dot"></div>fetch() is running against GitHub REST API</div>
+        <div class="detail-item"><div class="di-dot"></div>Messages are purely cosmetic — timed with setInterval</div>
+        <div class="detail-item"><div class="di-dot"></div>If fetch finishes early, wait for last message anyway</div>
+        <div class="detail-item"><div class="di-dot"></div>If fetch fails, show error state instead</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Error states to handle</div>
+        <div class="detail-item"><div class="di-dot"></div>404 — username not found on GitHub</div>
+        <div class="detail-item"><div class="di-dot"></div>403 — rate limit hit (60 req/hr unauthenticated)</div>
+        <div class="detail-item"><div class="di-dot"></div>Network offline — fetch throws entirely</div>
+        <div class="detail-item"><div class="di-dot"></div>Each shows a distinct, friendly message</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feature">
+  <div class="f-header" onclick="toggle(this)">
+    <div class="f-num" style="background:#FAEEDA;color:#633806">3</div>
+    <div><div class="f-title">Character card</div><div class="f-sub">The visual centrepiece</div></div>
+    <span class="f-chevron">›</span>
+  </div>
+  <div class="f-body closed">
+    <div class="divider" style="margin-bottom:10px"></div>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">Left column — avatar zone</div>
+        <div class="detail-item"><div class="di-dot"></div>Paperdoll SVG avatar — generated from username hash</div>
+        <div class="detail-item"><div class="di-dot"></div>Body, skin, eyes, hair, armor layers stacked absolutely</div>
+        <div class="detail-item"><div class="di-dot"></div>Level number ("Lv. 42") below avatar</div>
+        <div class="detail-item"><div class="di-dot"></div>XP progress bar with fraction (6500 / 10000)</div>
+        <div class="detail-item"><div class="di-dot"></div>Hash fingerprint (#a3f2) — unique identifier feel</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Right column — info zone</div>
+        <div class="detail-item"><div class="di-dot"></div>Username as character name</div>
+        <div class="detail-item"><div class="di-dot"></div>Class badge (coloured pill) + class name</div>
+        <div class="detail-item"><div class="di-dot"></div>5 stat bars: STR / INT / WIS / AGI / CHA</div>
+        <div class="detail-item"><div class="di-dot"></div>Each bar fills with CSS transition on load</div>
+        <div class="detail-item"><div class="di-dot"></div>Item row — 5 slots, earned items show icons</div>
+      </div>
+    </div>
+    <div class="detail-card" style="background:var(--color-background-secondary)">
+      <div class="detail-label">Entrance animation sequence</div>
+      <div class="anim-row">
+        <div class="anim-item"><span class="anim-key">Card slides in</span><span>translateY(20px) → 0, opacity 0 → 1, 300ms ease-out</span></div>
+        <div class="anim-item"><span class="anim-key">Avatar layers</span><span>Each SVG layer fades in 80ms apart, bottom to top</span></div>
+        <div class="anim-item"><span class="anim-key">Class reveal</span><span>Typewriter cycles 3 wrong classes then locks on correct one</span></div>
+        <div class="anim-item"><span class="anim-key">Stat bars</span><span>All fill simultaneously, CSS width transition 600ms ease-out</span></div>
+        <div class="anim-item"><span class="anim-key">XP bar</span><span>JS counter animates from 0 to value over 800ms</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feature">
+  <div class="f-header" onclick="toggle(this)">
+    <div class="f-num" style="background:#EEEDFE;color:#3C3489">4</div>
+    <div><div class="f-title">Stats breakdown panel</div><div class="f-sub">Below the card — explains every number</div></div>
+    <span class="f-chevron">›</span>
+  </div>
+  <div class="f-body closed">
+    <div class="divider" style="margin-bottom:10px"></div>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">Five stat explanations</div>
+        <div class="detail-item"><div class="di-dot"></div>STR — "X commits in the last 90 days"</div>
+        <div class="detail-item"><div class="di-dot"></div>INT — "You've used X languages across your repos"</div>
+        <div class="detail-item"><div class="di-dot"></div>WIS — "X% of your pull requests were merged"</div>
+        <div class="detail-item"><div class="di-dot"></div>AGI — "Your repos average X issues open"</div>
+        <div class="detail-item"><div class="di-dot"></div>CHA — "Your repos have collected X total stars"</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">Class breakdown</div>
+        <div class="detail-item"><div class="di-dot"></div>Top 3 languages shown as bars with byte percentages</div>
+        <div class="detail-item"><div class="di-dot"></div>"Your dominant language is X — this makes you a [Class]"</div>
+        <div class="detail-item"><div class="di-dot"></div>Class passive bonus explained: "+20% XP from X commits"</div>
+        <div class="detail-item"><div class="di-dot"></div>GitHub profile stats: followers, public repos, account age</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="feature">
+  <div class="f-header" onclick="toggle(this)">
+    <div class="f-num" style="background:#FBEAF0;color:#72243E">5</div>
+    <div><div class="f-title">Share / export</div><div class="f-sub">How users spread DevQuest</div></div>
+    <span class="f-chevron">›</span>
+  </div>
+  <div class="f-body closed">
+    <div class="divider" style="margin-bottom:10px"></div>
+    <div class="detail-grid">
+      <div class="detail-card">
+        <div class="detail-label">Shareable URL</div>
+        <div class="detail-item"><div class="di-dot"></div>devquest.app/?user=torvalds</div>
+        <div class="detail-item"><div class="di-dot"></div>On page load, check for ?user= param</div>
+        <div class="detail-item"><div class="di-dot"></div>If found — auto-fill input, auto-submit</div>
+        <div class="detail-item"><div class="di-dot"></div>"Copy link" button → navigator.clipboard.writeText()</div>
+        <div class="detail-item"><div class="di-dot"></div>Button label flips to "Copied!" for 2s then resets</div>
+      </div>
+      <div class="detail-card">
+        <div class="detail-label">PNG card export (optional)</div>
+        <div class="detail-item"><div class="di-dot"></div>html2canvas screenshots the card DOM node</div>
+        <div class="detail-item"><div class="di-dot"></div>scale: 2 for retina quality</div>
+        <div class="detail-item"><div class="di-dot"></div>.toBlob() → create anchor → .click() to download</div>
+        <div class="detail-item"><div class="di-dot"></div>Filename: devquest-[username].png</div>
+        <div class="detail-item"><div class="di-dot"></div>SVG layers must be inline — not img src — or export fails</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function toggle(header){
+  const body = header.nextElementSibling;
+  const chevron = header.querySelector('.f-chevron');
+  const isOpen = !body.classList.contains('closed');
+  body.classList.toggle('closed', isOpen);
+  chevron.classList.toggle('open', !isOpen);
+}
+</script>
