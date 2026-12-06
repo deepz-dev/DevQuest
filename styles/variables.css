@@ -1,91 +1,59 @@
+@font-face { font-family: 'Cinzel'; src: url('./cinzel-latin.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Inter'; src: url('./inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 :root {
-    /* Neutral Void Colors (Theme dynamically tints these) */
-    --color-bg: #050508;
-    --color-bg-secondary: #0a0a0f;
-    --color-bg-card: rgba(10, 10, 15, 0.85);
-    
-    --color-text: #f0e6d2; 
-    --color-text-secondary: #b0a5b5;
-    --color-text-tertiary: #756a7a;
-    
-    --color-border: #2a2530;
-    --color-border-secondary: #1a1520;
-
-    /* Base Magic Accents (Used as fallbacks before class is determined) */
-    --color-primary: #8a2be2;
-    --color-primary-glow: rgba(138, 43, 226, 0.5);
-    --color-primary-hover: #9b4dff;
-    --color-success: #2d6a4f;
-    --color-danger: #9b2226;
-    
-    /* Class Colors */
-    --color-mage: #b100e8; 
-    --color-warrior: #ff003c; 
-    --color-shaman: #ff7b00; 
-    --color-knight: #00e5ff; 
-    --color-paladin: #ffea00; 
-    --color-wanderer: #00ff88; 
-
-    /* Stat Colors */
-    --color-str: #ff3333;
-    --color-int: #b833ff;
-    --color-wis: #33ff99;
-    --color-agi: #ff3381;
-    --color-cha: #ffaa33;
-
-    /* Typography */
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-serif: 'Cinzel', serif;
-    --font-mono: 'JetBrains Mono', monospace;
-
-    /* Sizing & Radius */
-    --transition-fast: 150ms ease;
-    --transition-base: 300ms ease;
-    --transition-slow: 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-    /* Dynamic background based on the active class color */
-    background-image: 
-        radial-gradient(circle at 50% 0%, var(--class-color-glow, rgba(138, 43, 226, 0.15)) 0%, var(--color-bg) 80%),
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 4px);
-    transition: background-image 1s ease;
-}
-
-.ambient-glow {
-    position: fixed;
-    top: -30vh;
-    left: -30vw;
-    width: 160vw;
-    height: 160vh;
-    background: radial-gradient(circle at 50% 50%, var(--class-color-glow, var(--color-primary-glow)) 0%, transparent 60%);
-    opacity: 0.2;
-    pointer-events: none;
-    z-index: -1;
-    animation: pulseGlow 8s infinite alternate ease-in-out;
-}
-
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-.gothic-title {
-    font-family: var(--font-serif);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #fff;
-    text-shadow: 0 2px 15px var(--class-color, var(--color-primary)), 0 0 5px rgba(255,255,255,0.5);
-}
-
-.gothic-text {
-    font-family: var(--font-serif);
-    letter-spacing: 0.03em;
+  color-scheme: dark;
+  --bg: #101816;
+  --panel: #19231f;
+  --deep: #131c19;
+  --raised: #213029;
+  --track: #34453c;
+  --line: #39483e;
+  --edge: #738575;
+  --ink: #f1efe3;
+  --muted: #bbc5b9;
+  --sage: #c4d89e;
+  --gold: #dec48f;
+  --danger: #ffb5a3;
+  --color-mage: #d3b7fa;
+  --color-warrior: #9edbc8;
+  --color-shaman: #f1c386;
+  --color-knight: #b9d7e5;
+  --color-paladin: #acbfff;
+  --color-wanderer: #e7b9cf;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --xs: .75rem;
+  --sm: .875rem;
+  --base: 1rem;
+  --lead: 1.0625rem;
+  --title: clamp(1.55rem, 4vw, 2.35rem);
+  --hero-type: clamp(2.85rem, 5.6vw, 5.3rem);
+  --tight: 1.08;
+  --reading: 1.6;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4rem;
+  --gutter: clamp(1rem, 5vw, 4rem);
+  --container: 73rem;
+  --tap: 2.75rem;
+  --radius: .45rem;
+  --round: 50%;
+  --shadow: 0 1rem 3.5rem #080e0b66;
+  --ring: 0 0 0 3px #c4d89e42;
+  --z-exit: 1;
+  --z-tip: 2;
+  --ease-out: cubic-bezier(.2,.75,.25,1);
+  --ease-in-out: cubic-bezier(.45,0,.25,1);
+  --dur-stagger: 80ms;
+  --dur-fast: 160ms;
+  --dur-base: 280ms;
+  --dur-slow: 480ms;
+  --dur-read: 800ms;
+  --dur-feedback: 1600ms;
+  --dur-ambient: 4800ms;
 }

@@ -2,139 +2,99 @@ import { fetchUser, fetchRepos, fetchEvents, RateLimitError, UserNotFoundError }
 import { calculateStats } from './xpEngine.js';
 import { determineClass } from './classEngine.js';
 import { generateAvatar } from './avatarGen.js';
-import { showScreen, showLoadingMessage, showError, renderCard, renderStats } from './renderer.js';
+import { bindUI, showLanding, showInvalid, showLoading, showError, showGrimoire } from './renderer.js';
 
-document.addEventListener('DOMContentLoaded', () => {
-    const form = document.getElementById('username-form');
-    const input = document.getElementById('username-input');
-    const beginBtn = document.getElementById('begin-btn');
-    const retryBtn = document.getElementById('retry-btn');
-    const backBtn = document.getElementById('back-btn');
-    const shareBtn = document.getElementById('share-btn');
-    const exportBtn = document.getElementById('export-btn');
+const usernamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/i;
+let request;
 
-    input.addEventListener('input', () => {
-        if (input.value.trim().length === 0) {
-            beginBtn.disabled = true;
-            beginBtn.textContent = 'Name Required';
-        } else {
-            beginBtn.disabled = false;
-            beginBtn.textContent = 'Conjure Spell';
-        }
-    });
-
-    form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const username = input.value.trim();
-        if (username) {
-            updateUrlParam(username);
-            await runQuest(username);
-        }
-    });
-
-    retryBtn.addEventListener('click', () => {
-        showScreen('landing');
-        input.value = '';
-        beginBtn.disabled = true;
-    });
-
-    backBtn.addEventListener('click', () => {
-        showScreen('landing');
-        updateUrlParam(null);
-        document.documentElement.style.setProperty('--class-color', 'var(--color-primary)');
-        document.documentElement.style.setProperty('--class-color-glow', 'var(--color-primary-glow)');
-    });
-
-    shareBtn.addEventListener('click', () => {
-        navigator.clipboard.writeText(window.location.href);
-        const originalText = shareBtn.textContent;
-        shareBtn.textContent = 'Seal Copied!';
-        setTimeout(() => shareBtn.textContent = originalText, 2000);
-    });
-
-    exportBtn.addEventListener('click', () => {
-        const card = document.getElementById('character-card');
-        html2canvas(card, { scale: 2, backgroundColor: '#050508' }).then(canvas => {
-            canvas.toBlob(blob => {
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = `devquest-${input.value.trim()}.png`;
-                a.click();
-                URL.revokeObjectURL(url);
-            });
-        });
-    });
-
-    // Check URL Param
-    const urlParams = new URLSearchParams(window.location.search);
-    const userParam = urlParams.get('user');
-    if (userParam) {
-        input.value = userParam;
-        beginBtn.disabled = false;
-        runQuest(userParam);
-    }
-});
-
-function updateUrlParam(username) {
-    const url = new URL(window.location);
-    if (username) {
-        url.searchParams.set('user', username);
-    } else {
-        url.searchParams.delete('user');
-    }
-    window.history.pushState({}, '', url);
+function navigate(username) {
+    const url = new URL(location.href);
+    if (username) url.searchParams.set('user', username);
+    else url.searchParams.delete('user');
+    if (url.href !== location.href) history.pushState(null, '', url);
 }
 
-async function runQuest(username) {
-    showScreen('loading');
-    
-    // Cosmetic sequence
-    const messages = [
-        "Gathering arcane essence from the archives...",
-        "Deciphering magical incantations...",
-        "Forging your lineage...",
-        "Conjuring your true form..."
-    ];
-    
-    let msgIdx = 0;
-    const msgInterval = setInterval(() => {
-        msgIdx = (msgIdx + 1) % messages.length;
-        showLoadingMessage(messages[msgIdx]);
-    }, 800);
+function goHome(updateHistory = true) {
+    request?.abort();
+    request = null;
+    if (updateHistory) navigate(null);
+    showLanding();
+}
 
+async function loadProfile(username, signal) {
+    const key = 'devquest:v1:' + username.toLowerCase();
     try {
-        // Run fetches in parallel where possible
-        const [userData, reposData, eventsData] = await Promise.all([
-            fetchUser(username),
-            fetchRepos(username),
-            fetchEvents(username)
+        const saved = JSON.parse(sessionStorage.getItem(key));
+        if (saved?.user?.login?.toLowerCase() === username.toLowerCase()
+            && Array.isArray(saved.repos) && Array.isArray(saved.events)) return saved;
+    } catch { /* Storage can be disabled or a previous write can be malformed. */ }
+
+    const [user, repos, events] = await Promise.all([
+        fetchUser(username, signal), fetchRepos(username, signal), fetchEvents(username, signal)
+    ]);
+    signal.throwIfAborted();
+    const profile = { user, repos, events };
+    try { sessionStorage.setItem(key, JSON.stringify(profile)); } catch { /* Quota is optional. */ }
+    return profile;
+}
+
+function explainError(error, username) {
+    if (error instanceof UserNotFoundError) {
+        return ['missing', 'Profile not found', `GitHub couldn’t find “${username}”. Check the spelling and try again.`];
+    }
+    if (error instanceof RateLimitError) {
+        const retry = error.retryAt ? new Date(error.retryAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : null;
+        return ['limit', 'Time to recharge', retry ? `GitHub’s request limit was reached. Try again after ${retry} (local time).` : 'GitHub’s request limit was reached. Try again in about an hour.'];
+    }
+    if (!navigator.onLine || error instanceof TypeError) {
+        return ['offline', 'Connection interrupted', 'GitHub couldn’t be reached. Check your connection and try again.'];
+    }
+    return ['service', 'The forge is resting', 'GitHub couldn’t complete the lookup. Please try again shortly.'];
+}
+
+async function runQuest(raw, updateHistory = true) {
+    const username = raw.trim();
+    if (username.length > 39 || !usernamePattern.test(username)) {
+        request?.abort();
+        request = null;
+        showInvalid(username);
+        return;
+    }
+    if (request && updateHistory) return;
+    request?.abort();
+    const job = new AbortController();
+    request = job;
+    if (updateHistory) navigate(username);
+    try {
+        // Settle the network branch even if it fails before the loading sequence ends.
+        const [result] = await Promise.all([
+            loadProfile(username, job.signal).then(profile => ({ profile }), error => ({ error })),
+            showLoading(username)
         ]);
-
-        clearInterval(msgInterval);
-        
-        const stats = calculateStats(userData, reposData, eventsData);
-        const classInfo = determineClass(reposData);
-        const avatarSvg = generateAvatar(username, classInfo);
-
-        // Reset DOM state before re-rendering
-        document.getElementById('character-card').classList.remove('anim-slide-up');
-        document.getElementById('xp-bar-fill').style.width = '0%';
-        document.querySelectorAll('.stat-fill').forEach(f => f.style.width = '0%');
-
-        renderCard(userData, classInfo, stats, avatarSvg);
-        renderStats(stats, classInfo, userData);
-
-        showScreen('card-screen');
-
-    } catch (err) {
-        clearInterval(msgInterval);
-        if (err instanceof UserNotFoundError) {
-            showError("Soul Not Found", `The mystical winds hold no record of: ${username}`);
-        } else if (err instanceof RateLimitError) {
-            showError("Magic Exhausted", "The GitHub API limits have been reached. Please try again later.");
-        } else {
-            showError("Summoning Failed", err.message || "An unknown dark magic occurred.");
+        if (job.signal.aborted) return;
+        if (result.error) throw result.error;
+        const { user, repos, events } = result.profile;
+        if (!repos.length && !events.length) {
+            showError('empty', 'A new adventure awaits', `@${user.login} has no public repositories or recent public events yet. Try a profile with public activity.`);
+            return;
         }
+        const stats = calculateStats(user, repos, events);
+        const info = determineClass(repos);
+        showGrimoire({ user, stats, info, events, avatar: generateAvatar(user.login, info) });
+    } catch (error) {
+        if (!job.signal.aborted) showError(...explainError(error, username));
+    } finally {
+        job.abort();
+        if (request === job) request = null;
     }
 }
+
+function readLocation() {
+    const username = new URL(location.href).searchParams.get('user');
+    if (username !== null) runQuest(username, false);
+    else goHome(false);
+}
+
+bindUI(runQuest, goHome);
+window.addEventListener('popstate', readLocation);
+if (new URL(location.href).searchParams.has('user')) readLocation();

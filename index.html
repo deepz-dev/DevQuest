@@ -1,435 +1,95 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevQuest - Arcane Conjuration</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/variables.css">
-    <link rel="stylesheet" href="styles/layout.css">
-    <link rel="stylesheet" href="styles/components.css">
-    <link rel="stylesheet" href="styles/animations.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevQuest · GitHub Character Forge</title>
+  <meta name="description" content="Forge an RPG character from your public GitHub activity. Discover your class, stats, and personalized sigil, then share your character card.">
+  <meta name="theme-color" content="#101816">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DevQuest · GitHub Character Forge">
+  <meta property="og:description" content="Turn a GitHub username into an RPG character card.">
+  <meta property="og:image" content="https://deepz-dev.github.io/DevQuest/styles/quest-preview.png">
+  <meta property="og:image:alt" content="The moonlit sword of the DevQuest character forge">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevQuest · GitHub Character Forge">
+  <meta name="twitter:description" content="Discover your developer class and share your character card.">
+  <meta name="twitter:image" content="https://deepz-dev.github.io/DevQuest/styles/quest-preview.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b2a24'/%3E%3Cpath d='M8 24l11-11m-8 0 8 8m-5-8 9-9 4-1-1 5-9 9' fill='%23d9e6bb' stroke='%23d9e6bb' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="preload" href="styles/cinzel-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/variables.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <script type="module" src="scripts/main.js"></script>
 </head>
 <body>
-    <!-- Initial Dynamic Site Loader -->
-    <div id="site-loader" class="site-loader">
-        <div class="loader">
-            <div class="rune-spinner">
-                <svg viewBox="0 0 100 100" class="rune-svg">
-                    <circle cx="50" cy="50" r="45" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-dasharray="10 5" opacity="0.5"/>
-                    <circle cx="50" cy="50" r="35" fill="none" stroke="var(--color-primary)" stroke-width="1" opacity="0.3"/>
-                    <path d="M50 15 Q 85 50 50 85 Q 15 50 50 15 Z" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-                    <path d="M15 50 Q 50 15 85 50 Q 50 85 15 50 Z" fill="none" stroke="var(--color-primary)" stroke-width="1.5" />
-                    <circle cx="50" cy="50" r="5" fill="var(--color-primary)" filter="drop-shadow(0 0 10px var(--color-primary))"/>
-                </svg>
-            </div>
-            <div class="loading-msg gothic-text">Weaving the magical threads...</div>
-            <div class="site-progress-container">
-                <div class="site-progress-fill" id="site-progress"></div>
-            </div>
-        </div>
+<header class="mast"><div class="mast-inner">
+  <a class="brand" href="?" id="home-link" aria-label="DevQuest home"><span class="brand-mark" aria-hidden="true">⚔</span> DevQuest</a>
+  <a class="source" href="https://github.com/deepz-dev/DevQuest">View source <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="app">
+  <section id="landing" class="screen" aria-labelledby="hero-title">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="rule"></span> GitHub character forge</p>
+        <h1 id="hero-title" tabindex="-1">Forge your<br><em>character.</em></h1>
+        <p class="intro">Turn your public GitHub activity into an RPG character card. Discover your class, reveal your stats, and share your sigil.</p>
+        <form id="username-form" novalidate>
+          <label for="username-input">GitHub username</label>
+          <div class="form-row"><div class="field"><span aria-hidden="true">@</span><input id="username-input" name="user" placeholder="username" required autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="validation"></div>
+          <button id="begin-btn" class="primary">Forge card <span aria-hidden="true">→</span></button></div>
+          <p id="validation" class="validation" role="alert"></p>
+        </form>
+        <div class="examples"><span>Try a profile</span><button data-example="torvalds">torvalds</button><button data-example="gaearon">gaearon</button></div>
+      </div>
+      <div class="art-frame"><svg class="landscape" viewBox="0 0 336 288" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A silver sword rests in a mossy stone above a moonlit pine forest" shape-rendering="crispEdges" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="night" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#102b39"/><stop offset=".53" stop-color="#39615f"/><stop offset="1" stop-color="#82a48a"/></linearGradient><symbol id="pine" viewBox="0 0 18 40"><path d="M8 0h2v5h2v5h2v3h-2v2h3v4h-3v2h4v4h-3v2h4v4h-3v2h4v4h-7v3H7v-3H0v-4h4v-2H1v-4h4v-2H2v-4h4v-2H3v-4h3v-2H4v-3h2V5h2z"/></symbol></defs>
+<rect width="336" height="288" fill="url(#night)"/><g fill="#d5e9c5"><rect x="88" y="161" width="1" height="1" opacity="0.5"/><rect x="12" y="36" width="1" height="1" opacity="0.6"/><rect x="216" y="139" width="2" height="2" opacity="0.7"/><rect x="310" y="66" width="1" height="1" opacity="0.6"/><rect x="298" y="75" width="1" height="1" opacity="0.5"/><rect x="327" y="113" width="1" height="1" opacity="0.6"/><rect x="195" y="93" width="1" height="1" opacity="0.6"/><rect x="192" y="35" width="1" height="1" opacity="0.5"/><rect x="232" y="115" width="2" height="2" opacity="0.8"/><rect x="46" y="32" width="1" height="1" opacity="0.4"/><rect x="234" y="5" width="1" height="1" opacity="0.5"/><rect x="56" y="17" width="1" height="1" opacity="0.6"/><rect x="12" y="65" width="1" height="1" opacity="0.8"/><rect x="195" y="91" width="1" height="1" opacity="0.6"/><rect x="294" y="124" width="1" height="1" opacity="0.6"/><rect x="132" y="114" width="1" height="1" opacity="0.7"/><rect x="55" y="58" width="1" height="1" opacity="0.6"/><rect x="231" y="18" width="1" height="1" opacity="0.6"/><rect x="13" y="156" width="1" height="1" opacity="0.4"/><rect x="306" y="129" width="1" height="1" opacity="0.5"/><rect x="170" y="47" width="1" height="1" opacity="0.5"/><rect x="162" y="59" width="1" height="1" opacity="0.5"/><rect x="154" y="169" width="1" height="1" opacity="0.4"/><rect x="234" y="126" width="1" height="1" opacity="0.4"/><rect x="335" y="177" width="1" height="1" opacity="0.6"/><rect x="322" y="94" width="1" height="1" opacity="0.4"/><rect x="22" y="71" width="1" height="1" opacity="0.8"/><rect x="110" y="74" width="1" height="1" opacity="0.4"/><rect x="133" y="74" width="1" height="1" opacity="0.7"/><rect x="124" y="5" width="1" height="1" opacity="0.5"/><rect x="257" y="156" width="1" height="1" opacity="0.7"/><rect x="107" y="40" width="1" height="1" opacity="0.7"/><rect x="196" y="119" width="1" height="1" opacity="0.4"/><rect x="188" y="47" width="2" height="2" opacity="0.4"/><rect x="253" y="40" width="1" height="1" opacity="0.4"/><rect x="140" y="21" width="1" height="1" opacity="0.6"/><rect x="298" y="19" width="1" height="1" opacity="0.7"/><rect x="88" y="144" width="1" height="1" opacity="0.4"/><rect x="274" y="108" width="1" height="1" opacity="0.4"/><rect x="310" y="137" width="1" height="1" opacity="0.8"/><rect x="132" y="77" width="1" height="1" opacity="0.4"/><rect x="142" y="72" width="1" height="1" opacity="0.4"/><rect x="220" y="88" width="1" height="1" opacity="0.4"/><rect x="2" y="99" width="1" height="1" opacity="0.6"/><rect x="83" y="123" width="1" height="1" opacity="0.7"/><rect x="170" y="20" width="1" height="1" opacity="0.5"/><rect x="66" y="140" width="1" height="1" opacity="0.4"/><rect x="2" y="122" width="1" height="1" opacity="0.8"/><rect x="328" y="65" width="1" height="1" opacity="0.8"/><rect x="273" y="52" width="1" height="1" opacity="0.8"/><rect x="302" y="150" width="1" height="1" opacity="0.3"/><rect x="253" y="34" width="1" height="1" opacity="0.7"/><rect x="271" y="84" width="2" height="2" opacity="0.7"/><rect x="262" y="124" width="1" height="1" opacity="0.4"/><rect x="26" y="99" width="1" height="1" opacity="0.8"/><rect x="297" y="12" width="1" height="1" opacity="0.8"/><rect x="323" y="101" width="1" height="1" opacity="0.6"/><rect x="107" y="96" width="1" height="1" opacity="0.3"/><rect x="67" y="76" width="1" height="1" opacity="0.8"/><rect x="48" y="49" width="1" height="1" opacity="0.7"/><rect x="331" y="148" width="1" height="1" opacity="0.6"/><rect x="30" y="97" width="1" height="1" opacity="0.8"/><rect x="71" y="106" width="2" height="2" opacity="0.5"/><rect x="238" y="146" width="1" height="1" opacity="0.7"/><rect x="18" y="23" width="1" height="1" opacity="0.8"/><rect x="288" y="3" width="1" height="1" opacity="0.8"/><rect x="284" y="167" width="1" height="1" opacity="0.6"/><rect x="165" y="146" width="2" height="2" opacity="0.3"/><rect x="94" y="20" width="1" height="1" opacity="0.4"/><rect x="258" y="165" width="1" height="1" opacity="0.6"/><rect x="311" y="15" width="1" height="1" opacity="0.6"/><rect x="154" y="99" width="1" height="1" opacity="0.7"/><rect x="12" y="37" width="1" height="1" opacity="0.3"/><rect x="228" y="159" width="1" height="1" opacity="0.6"/><rect x="234" y="99" width="1" height="1" opacity="0.4"/><rect x="314" y="103" width="1" height="1" opacity="0.3"/><rect x="88" y="130" width="1" height="1" opacity="0.6"/><rect x="158" y="63" width="1" height="1" opacity="0.4"/><rect x="41" y="131" width="1" height="1" opacity="0.5"/><rect x="314" y="125" width="2" height="2" opacity="0.4"/><rect x="259" y="166" width="1" height="1" opacity="0.4"/><rect x="120" y="99" width="1" height="1" opacity="0.6"/><rect x="67" y="179" width="1" height="1" opacity="0.7"/><rect x="150" y="18" width="1" height="1" opacity="0.7"/><rect x="195" y="10" width="1" height="1" opacity="0.6"/><rect x="64" y="113" width="1" height="1" opacity="0.7"/><rect x="95" y="134" width="1" height="1" opacity="0.8"/><rect x="260" y="73" width="1" height="1" opacity="0.5"/><rect x="67" y="79" width="2" height="2" opacity="0.8"/><rect x="267" y="123" width="1" height="1" opacity="0.8"/><rect x="127" y="87" width="1" height="1" opacity="0.3"/><rect x="276" y="126" width="1" height="1" opacity="0.7"/><rect x="324" y="94" width="1" height="1" opacity="0.3"/><rect x="83" y="147" width="1" height="1" opacity="0.4"/><rect x="158" y="156" width="1" height="1" opacity="0.4"/><rect x="146" y="114" width="1" height="1" opacity="0.4"/><rect x="114" y="168" width="1" height="1" opacity="0.5"/><rect x="74" y="41" width="1" height="1" opacity="0.7"/><rect x="279" y="138" width="2" height="2" opacity="0.3"/><rect x="231" y="80" width="1" height="1" opacity="0.5"/><rect x="76" y="101" width="1" height="1" opacity="0.3"/><rect x="94" y="43" width="1" height="1" opacity="0.8"/><rect x="110" y="61" width="1" height="1" opacity="0.7"/><rect x="71" y="12" width="1" height="1" opacity="0.7"/><rect x="96" y="108" width="1" height="1" opacity="0.7"/><rect x="66" y="70" width="1" height="1" opacity="0.6"/><rect x="248" y="16" width="1" height="1" opacity="0.8"/><rect x="167" y="30" width="1" height="1" opacity="0.5"/><rect x="83" y="111" width="1" height="1" opacity="0.8"/><rect x="89" y="86" width="1" height="1" opacity="0.6"/></g>
+<g fill="#bed6a1"><path d="M262 23h10v3h4v3h3v5h2v9h-2v5h-3v4h-5v2h-12v-2h-4v-3h-3v-4h-2V34h2v-5h3v-3h7z"/><path fill="#9bb59a" d="M257 32h5v3h-5zm14 10h5v4h-5zm-13 1h3v3h-3z"/></g>
+<path fill="#658882" d="M0 288 V140 H0 V140 H4 V149 H8 V153 H12 V156 H16 V158 H20 V160 H24 V165 H28 V167 H32 V164 H36 V165 H40 V163 H44 V161 H48 V160 H52 V158 H56 V155 H60 V153 H64 V153 H68 V148 H72 V149 H76 V148 H80 V146 H84 V146 H88 V144 H92 V148 H96 V149 H100 V144 H104 V148 H108 V143 H112 V145 H116 V143 H120 V143 H124 V140 H128 V136 H132 V135 H136 V130 H140 V128 H144 V123 H148 V119 H152 V118 H156 V116 H160 V116 H164 V116 H168 V120 H172 V120 H176 V124 H180 V128 H184 V133 H188 V137 H192 V140 H196 V144 H200 V147 H204 V151 H208 V157 H212 V159 H216 V158 H220 V158 H224 V161 H228 V161 H232 V158 H236 V160 H240 V157 H244 V153 H248 V156 H252 V154 H256 V154 H260 V149 H264 V150 H268 V152 H272 V151 H276 V150 H280 V151 H284 V154 H288 V151 H292 V154 H296 V154 H300 V153 H304 V152 H308 V149 H312 V144 H316 V143 H320 V139 H324 V135 H328 V129 H332 V129 H336 V123 H340 V118 H336 V288Z"/><path fill="#4a7370" d="M0 288 V155 H0 V157 H3 V160 H6 V169 H9 V171 H12 V172 H15 V181 H18 V182 H21 V182 H24 V184 H27 V189 H30 V187 H33 V189 H36 V189 H39 V188 H42 V183 H45 V184 H48 V182 H51 V179 H54 V178 H57 V172 H60 V171 H63 V167 H66 V166 H69 V166 H72 V162 H75 V161 H78 V163 H81 V164 H84 V161 H87 V161 H90 V161 H93 V161 H96 V162 H99 V164 H102 V162 H105 V162 H108 V160 H111 V160 H114 V160 H117 V159 H120 V157 H123 V151 H126 V150 H129 V149 H132 V145 H135 V142 H138 V140 H141 V136 H144 V133 H147 V129 H150 V129 H153 V123 H156 V124 H159 V122 H162 V125 H165 V123 H168 V126 H171 V127 H174 V131 H177 V132 H180 V135 H183 V139 H186 V145 H189 V148 H192 V153 H195 V158 H198 V161 H201 V168 H204 V171 H207 V174 H210 V176 H213 V177 H216 V180 H219 V182 H222 V180 H225 V181 H228 V180 H231 V180 H234 V181 H237 V176 H240 V176 H243 V175 H246 V172 H249 V173 H252 V173 H255 V168 H258 V168 H261 V168 H264 V169 H267 V166 H270 V169 H273 V168 H276 V171 H279 V172 H282 V173 H285 V170 H288 V173 H291 V170 H294 V173 H297 V170 H300 V171 H303 V167 H306 V164 H309 V165 H312 V161 H315 V157 H318 V152 H321 V151 H324 V145 H327 V142 H330 V137 H333 V137 H336 V134 H339 V127 H336 V288Z"/><path fill="#365c5b" d="M0 288 V173 H0 V173 H4 V178 H8 V185 H12 V186 H16 V191 H20 V192 H24 V198 H28 V196 H32 V197 H36 V197 H40 V198 H44 V194 H48 V193 H52 V191 H56 V188 H60 V185 H64 V183 H68 V181 H72 V183 H76 V179 H80 V179 H84 V179 H88 V180 H92 V176 H96 V180 H100 V180 H104 V180 H108 V177 H112 V178 H116 V175 H120 V176 H124 V170 H128 V168 H132 V167 H136 V160 H140 V157 H144 V155 H148 V154 H152 V153 H156 V150 H160 V150 H164 V148 H168 V153 H172 V154 H176 V157 H180 V158 H184 V162 H188 V170 H192 V174 H196 V177 H200 V182 H204 V183 H208 V188 H212 V190 H216 V190 H220 V193 H224 V194 H228 V194 H232 V191 H236 V189 H240 V187 H244 V189 H248 V186 H252 V187 H256 V185 H260 V182 H264 V184 H268 V186 H272 V183 H276 V184 H280 V186 H284 V188 H288 V188 H292 V186 H296 V183 H300 V184 H304 V181 H308 V181 H312 V178 H316 V176 H320 V171 H324 V167 H328 V165 H332 V157 H336 V159 H340 V153 H336 V288Z"/>
+<g fill="#385e59"><use href="#pine" x="-7" y="171" width="7" height="13"/><use href="#pine" x="-2" y="167" width="12" height="22"/><use href="#pine" x="3" y="169" width="10" height="18"/><use href="#pine" x="8" y="178" width="6" height="10"/><use href="#pine" x="13" y="174" width="10" height="18"/><use href="#pine" x="18" y="174" width="8" height="14"/><use href="#pine" x="23" y="181" width="7" height="12"/><use href="#pine" x="28" y="163" width="15" height="28"/><use href="#pine" x="33" y="166" width="14" height="25"/><use href="#pine" x="38" y="176" width="10" height="17"/><use href="#pine" x="43" y="159" width="16" height="30"/><use href="#pine" x="48" y="173" width="11" height="19"/><use href="#pine" x="53" y="165" width="16" height="29"/><use href="#pine" x="58" y="164" width="16" height="30"/><use href="#pine" x="63" y="172" width="13" height="24"/><use href="#pine" x="68" y="181" width="8" height="14"/><use href="#pine" x="73" y="173" width="11" height="19"/><use href="#pine" x="78" y="180" width="9" height="16"/><use href="#pine" x="83" y="176" width="8" height="14"/><use href="#pine" x="88" y="183" width="6" height="10"/><use href="#pine" x="93" y="169" width="12" height="22"/><use href="#pine" x="98" y="168" width="14" height="26"/><use href="#pine" x="103" y="181" width="8" height="15"/><use href="#pine" x="108" y="167" width="13" height="23"/><use href="#pine" x="113" y="167" width="15" height="27"/><use href="#pine" x="118" y="178" width="10" height="17"/><use href="#pine" x="123" y="165" width="14" height="25"/><use href="#pine" x="128" y="169" width="11" height="19"/><use href="#pine" x="133" y="158" width="17" height="32"/><use href="#pine" x="138" y="183" width="6" height="10"/><use href="#pine" x="143" y="179" width="6" height="11"/><use href="#pine" x="148" y="159" width="15" height="27"/><use href="#pine" x="153" y="165" width="15" height="27"/><use href="#pine" x="158" y="170" width="11" height="19"/><use href="#pine" x="163" y="163" width="12" height="22"/><use href="#pine" x="168" y="170" width="8" height="14"/><use href="#pine" x="173" y="162" width="13" height="24"/><use href="#pine" x="178" y="172" width="10" height="17"/><use href="#pine" x="183" y="173" width="8" height="14"/><use href="#pine" x="188" y="172" width="8" height="14"/><use href="#pine" x="193" y="169" width="8" height="15"/><use href="#pine" x="198" y="152" width="17" height="32"/><use href="#pine" x="203" y="164" width="10" height="18"/><use href="#pine" x="208" y="166" width="10" height="18"/><use href="#pine" x="213" y="168" width="10" height="18"/><use href="#pine" x="218" y="160" width="14" height="25"/><use href="#pine" x="223" y="160" width="14" height="25"/><use href="#pine" x="228" y="164" width="12" height="21"/><use href="#pine" x="233" y="166" width="11" height="20"/><use href="#pine" x="238" y="172" width="7" height="13"/><use href="#pine" x="243" y="174" width="6" height="11"/><use href="#pine" x="248" y="161" width="13" height="23"/><use href="#pine" x="253" y="166" width="11" height="20"/><use href="#pine" x="258" y="169" width="6" height="11"/><use href="#pine" x="263" y="167" width="8" height="15"/><use href="#pine" x="268" y="163" width="12" height="21"/><use href="#pine" x="273" y="154" width="17" height="31"/><use href="#pine" x="278" y="171" width="6" height="11"/><use href="#pine" x="283" y="160" width="13" height="23"/><use href="#pine" x="288" y="162" width="12" height="22"/><use href="#pine" x="293" y="171" width="10" height="18"/><use href="#pine" x="298" y="163" width="14" height="25"/><use href="#pine" x="303" y="174" width="7" height="12"/><use href="#pine" x="308" y="159" width="14" height="26"/><use href="#pine" x="313" y="172" width="8" height="15"/><use href="#pine" x="318" y="170" width="8" height="15"/><use href="#pine" x="323" y="155" width="17" height="31"/><use href="#pine" x="328" y="178" width="7" height="12"/><use href="#pine" x="333" y="164" width="13" height="24"/><use href="#pine" x="338" y="177" width="8" height="14"/><use href="#pine" x="343" y="163" width="16" height="29"/></g><path fill="#365951" d="M0 288 V196 H0 V199 H4 V202 H8 V204 H12 V201 H16 V205 H20 V206 H24 V207 H28 V208 H32 V208 H36 V205 H40 V205 H44 V205 H48 V202 H52 V205 H56 V201 H60 V201 H64 V204 H68 V202 H72 V199 H76 V200 H80 V202 H84 V198 H88 V198 H92 V202 H96 V200 H100 V199 H104 V201 H108 V202 H112 V201 H116 V197 H120 V199 H124 V198 H128 V194 H132 V196 H136 V192 H140 V195 H144 V190 H148 V189 H152 V192 H156 V190 H160 V190 H164 V191 H168 V193 H172 V192 H176 V194 H180 V193 H184 V192 H188 V194 H192 V196 H196 V200 H200 V200 H204 V200 H208 V201 H212 V205 H216 V203 H220 V203 H224 V203 H228 V205 H232 V204 H236 V206 H240 V204 H244 V200 H248 V204 H252 V203 H256 V202 H260 V202 H264 V201 H268 V200 H272 V200 H276 V203 H280 V202 H284 V204 H288 V204 H292 V202 H296 V200 H300 V203 H304 V199 H308 V200 H312 V201 H316 V199 H320 V197 H324 V194 H328 V194 H332 V192 H336 V191 H340 V193 H336 V288Z"/><g fill="#224740"><use href="#pine" x="-7" y="166" width="26" height="49"/><use href="#pine" x="2" y="171" width="23" height="43"/><use href="#pine" x="11" y="184" width="18" height="33"/><use href="#pine" x="20" y="174" width="24" height="45"/><use href="#pine" x="29" y="186" width="17" height="32"/><use href="#pine" x="38" y="182" width="20" height="37"/><use href="#pine" x="47" y="187" width="20" height="36"/><use href="#pine" x="56" y="191" width="16" height="30"/><use href="#pine" x="65" y="183" width="20" height="36"/><use href="#pine" x="74" y="182" width="21" height="39"/><use href="#pine" x="83" y="189" width="18" height="33"/><use href="#pine" x="92" y="190" width="16" height="30"/><use href="#pine" x="101" y="198" width="12" height="22"/><use href="#pine" x="110" y="184" width="21" height="39"/><use href="#pine" x="119" y="196" width="13" height="24"/><use href="#pine" x="128" y="183" width="21" height="39"/><use href="#pine" x="137" y="170" width="26" height="49"/><use href="#pine" x="146" y="193" width="13" height="24"/><use href="#pine" x="155" y="170" width="25" height="47"/><use href="#pine" x="164" y="171" width="24" height="45"/><use href="#pine" x="173" y="183" width="18" height="33"/><use href="#pine" x="182" y="188" width="13" height="23"/><use href="#pine" x="191" y="179" width="17" height="32"/><use href="#pine" x="200" y="161" width="27" height="50"/><use href="#pine" x="209" y="168" width="25" height="46"/><use href="#pine" x="218" y="191" width="12" height="22"/><use href="#pine" x="227" y="165" width="24" height="45"/><use href="#pine" x="236" y="173" width="19" height="35"/><use href="#pine" x="245" y="179" width="17" height="32"/><use href="#pine" x="254" y="186" width="15" height="27"/><use href="#pine" x="263" y="177" width="19" height="34"/><use href="#pine" x="272" y="179" width="20" height="36"/><use href="#pine" x="281" y="190" width="13" height="23"/><use href="#pine" x="290" y="180" width="20" height="36"/><use href="#pine" x="299" y="181" width="16" height="30"/><use href="#pine" x="308" y="184" width="16" height="29"/><use href="#pine" x="317" y="180" width="20" height="37"/><use href="#pine" x="326" y="192" width="14" height="25"/><use href="#pine" x="335" y="179" width="21" height="39"/><use href="#pine" x="344" y="193" width="15" height="28"/></g><path fill="#224740" d="M0 288 V226 H0 V228 H4 V230 H8 V230 H12 V230 H16 V233 H20 V234 H24 V232 H28 V233 H32 V235 H36 V234 H40 V235 H44 V236 H48 V235 H52 V233 H56 V231 H60 V232 H64 V233 H68 V231 H72 V231 H76 V229 H80 V228 H84 V230 H88 V231 H92 V227 H96 V229 H100 V229 H104 V231 H108 V230 H112 V231 H116 V231 H120 V230 H124 V229 H128 V228 H132 V225 H136 V226 H140 V226 H144 V224 H148 V221 H152 V222 H156 V222 H160 V223 H164 V220 H168 V221 H172 V223 H176 V222 H180 V222 H184 V226 H188 V224 H192 V229 H196 V230 H200 V229 H204 V232 H208 V234 H212 V232 H216 V233 H220 V234 H224 V232 H228 V236 H232 V234 H236 V231 H240 V230 H244 V233 H248 V231 H252 V231 H256 V229 H260 V230 H264 V232 H268 V230 H272 V231 H276 V233 H280 V230 H284 V229 H288 V231 H292 V231 H296 V230 H300 V232 H304 V228 H308 V231 H312 V232 H316 V229 H320 V226 H324 V227 H328 V223 H332 V223 H336 V223 H340 V221 H336 V288Z"/>
+<path fill="#192f31" d="M0 247h27v-7h37v-8h35v-7h20v-10h20v-5h46v5h20v8h26v6h28v6h35v8h42v45H0z"/>
+<g transform="translate(63 36)"><path fill="#223c37" d="M55 192v-12h8v-13h9v-9h16v-6h45v5h15v8h10v14h9v13h-20v5H72v-5z"/><path fill="#718973" d="M63 180v-13h9v-9h16v-6h45v5h15v8h-19v5h-24v5H78v5z"/><path fill="#9caa83" d="M72 163v-5h16v-6h45v5h9v4h-29v4H84v3H72z"/><path fill="#495d51" d="M82 174h23v-5h21v9h-9v10h-16v5H73v-7h9zm50-8h17v10h6v11h-10v5h-18v-10h5z"/>
+<g transform="rotate(12 107 150)"><path fill="#152e31" d="M99 155V86H84v-4h-5v-9h5v4h15v-3h3V50h-3v-9h3v-4h10v4h4v9h-4v24h3v3h16v-4h5v9h-6v4h-16v62l-9 10z"/><path fill="#cfdfcf" d="M101 85h5v68l-5-4z"/><path fill="#7da8aa" d="M106 85h6v62l-6 6z"/><path fill="#eff6db" d="M101 85h2v63h-2z"/><path fill="#c9a461" d="M82 76h3v3h16v-3h12v3h18v-3h3v5h-6v3h-16v4h-11v-4H88v-2h-6z"/><path fill="#f8d78f" d="M85 79h15v2H85zm29 0h15v2h-15z"/><path fill="#876b55" d="M104 49h6v26h-6z"/><path fill="#bd9a72" d="M104 52h6v3h-6zm0 7h6v3h-6zm0 7h6v3h-6z"/><path fill="#ebc473" d="M103 40h7v3h3v5h-3v3h-7v-3h-2v-5h2z"/><path fill="#72ccb3" d="M104 77h5v5h-5z"/></g></g>
+<g fill="#112d29"><use href="#pine" x="-7" y="229" width="31" height="57"/><use href="#pine" x="16" y="219" width="37" height="68"/><use href="#pine" x="39" y="248" width="24" height="44"/><use href="#pine" x="62" y="230" width="33" height="61"/><use href="#pine" x="85" y="234" width="29" height="54"/><use href="#pine" x="108" y="232" width="32" height="60"/><use href="#pine" x="131" y="252" width="21" height="38"/><use href="#pine" x="154" y="217" width="36" height="67"/><use href="#pine" x="177" y="245" width="21" height="38"/><use href="#pine" x="200" y="215" width="35" height="65"/><use href="#pine" x="223" y="232" width="29" height="53"/><use href="#pine" x="246" y="247" width="18" height="33"/><use href="#pine" x="269" y="240" width="23" height="43"/><use href="#pine" x="292" y="208" width="41" height="76"/><use href="#pine" x="315" y="256" width="17" height="31"/><use href="#pine" x="338" y="231" width="30" height="56"/></g><use href="#pine" x="-19" y="87" width="67" height="152" fill="#173a35"/><use href="#pine" x="303" y="117" width="57" height="135" fill="#173a35"/>
+<g fill="#e5dea6"><path d="M155 86h2v4h4v2h-4v4h-2v-4h-4v-2h4zm43 39h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></g></svg><div class="art-border" aria-hidden="true"></div></div>
     </div>
+    <div class="legend-strip"><div><span class="legend-icon" aria-hidden="true">◇</span><div><strong>Class</strong><small>From your languages</small></div></div><div><span class="legend-icon" aria-hidden="true">✧</span><div><strong>Attributes</strong><small>From your activity</small></div></div><div><span class="legend-icon" aria-hidden="true">⬡</span><div><strong>Level</strong><small>From your XP</small></div></div></div>
+  </section>
+  <section id="loading" class="screen stage" hidden aria-labelledby="loading-title"><div class="panel state">
+    <div class="spinner" aria-hidden="true"></div><h2 id="loading-title" tabindex="-1">Forging your card</h2>
+    <div class="loading-lines" aria-hidden="true"><span></span><span></span></div>
+    <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button data-home>Try another username</button></div></section>
+  <section id="error" class="screen stage" hidden aria-labelledby="error-title"><div class="panel state">
+    <span id="error-icon" class="state-icon" aria-hidden="true"></span><h2 id="error-title" tabindex="-1"></h2><p id="error-desc"></p><button data-home class="primary">Try another username</button></div></section>
 
-    <script>
-        const progressEl = document.getElementById('site-progress');
-        const loaderEl = document.getElementById('site-loader');
-        let p = 0;
-        const intv = setInterval(() => {
-            p += Math.random() * 20;
-            if (p > 90) p = 90;
-            if (progressEl) progressEl.style.width = p + '%';
-        }, 150);
-        window.addEventListener('load', () => {
-            clearInterval(intv);
-            if (progressEl) progressEl.style.width = '100%';
-            setTimeout(() => {
-                if (loaderEl) {
-                    loaderEl.style.opacity = '0';
-                    setTimeout(() => loaderEl.style.display = 'none', 800);
-                }
-            }, 500);
-        });
-    </script>
-
-    <div class="ambient-glow" id="ambient-glow"></div>
-    <div class="floating-runes" id="floating-runes">
-        <div class="rune r1">☾</div><div class="rune r2">✦</div><div class="rune r3">⚝</div><div class="rune r4">☽</div>
-        <div class="rune r5">✩</div><div class="rune r6">✧</div><div class="rune r7">✺</div><div class="rune r8">✵</div>
-    </div>
-    
-    <div id="app">
-        <!-- Landing Screen -->
-        <div id="landing" class="screen active">
-            <!-- Incantation Maneuvers -->
-            <div class="incantation-maneuvers">
-                <div class="incantation-ring ir-1"></div>
-                <div class="incantation-ring ir-2"></div>
-                <div class="incantation-ring ir-3"></div>
-            </div>
-            <!-- Magic Lines and Snowflakes -->
-            <div class="magic-lines">
-                <div class="line l1"></div>
-                <div class="line l2"></div>
-                <div class="line l3"></div>
-                <div class="line l4"></div>
-            </div>
-            <div class="snowflakes" aria-hidden="true">
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-                <div class="snowflake">❅</div>
-                <div class="snowflake">❆</div>
-            </div>
-
-            <div class="landing-wrapper">
-                <!-- Pushed to extreme corners to avoid overlap -->
-                <div class="landing-floating-text t-top-left">A GitHub Visualization Tool</div>
-                <div class="landing-floating-text t-top-right">Forged by Developer Souls</div>
-                <div class="landing-floating-text t-bottom-left">Uncover Your True Class</div>
-                <div class="landing-floating-text t-bottom-right">Embark on the DevQuest</div>
-
-                <div class="runic-portal">
-                    <!-- Orbiting props physically attached to spinning rings -->
-                    <div class="portal-ring outer-ring">
-                        <div class="orbit-prop op-top">✦</div>
-                        <div class="orbit-prop op-bottom">✧</div>
-                        <div class="orbit-prop op-left">⚝</div>
-                        <div class="orbit-prop op-right">☾</div>
-                    </div>
-                    <div class="portal-ring middle-ring">
-                        <div class="orbit-prop op-top-right">✩</div>
-                        <div class="orbit-prop op-bottom-left">✹</div>
-                    </div>
-                    <div class="portal-ring inner-ring"></div>
-                    
-                    <div class="hero-content">
-                        <h1 class="gothic-title">DevQuest</h1>
-                        <div class="title-ornament">☾ ✦ ☽</div>
-                        <p class="lore-text">Offer your GitHub identity to the void to conjure your true magical form.</p>
-                        <form id="username-form">
-                            <div class="input-wrapper">
-                                <input type="text" id="username-input" placeholder="Summon username..." autocomplete="off" required>
-                            </div>
-                            <button type="submit" id="begin-btn" disabled>Name Required</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
+    <section id="grimoire-closed" class="screen stage" hidden aria-labelledby="cover-name"><div class="cover state"><span class="seal" aria-hidden="true">✧</span><p class="eyebrow">Character grimoire</p><h2 id="cover-name" tabindex="-1"></h2><button id="unseal-btn" class="primary">Unseal grimoire <span aria-hidden="true">→</span></button><button data-home>Try another username</button></div></section>
+    <section id="open-book" class="screen" hidden aria-labelledby="card-name">
+      <div class="actions"><button data-home>← New character</button><div><button id="share-btn">Copy link</button><button id="export-btn" class="primary">Export PNG</button></div></div>
+      <article id="character-card" class="sheet" aria-labelledby="card-name">
+        <div class="profile">
+          <header class="card-top"><span class="eyebrow">DevQuest</span><span class="badge" id="level-display"></span></header>
+          <div class="portrait"><div id="avatar-container"></div></div>
+          <h2 id="card-name" tabindex="-1"></h2><div id="class-badge" class="class-badge"></div><p id="fingerprint" class="muted"></p>
+          <div class="xp"><div class="label-row"><strong>Level progress</strong><span id="xp-text"></span></div><div class="track"><i id="xp-bar-fill"></i></div><small><span id="xp-total"></span> total XP</small></div>
+          <h3>Attributes</h3><div id="attributes"></div>
+          <h3>Equipped relics</h3><div class="relics"><div class="relic"><b aria-hidden="true">⛨</b> Shield of Open Source</div><div class="relic"><b aria-hidden="true">▤</b> Scroll of Refactoring</div></div>
         </div>
-
-        <!-- Loading Screen for Searches -->
-        <div id="loading" class="screen hidden">
-            <div class="loader">
-                <div class="rune-spinner">
-                    <svg viewBox="0 0 100 100" class="rune-svg">
-                        <circle cx="50" cy="50" r="45" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="2" stroke-dasharray="10 5" opacity="0.5"/>
-                        <circle cx="50" cy="50" r="35" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1" opacity="0.3"/>
-                        <path d="M50 15 Q 85 50 50 85 Q 15 50 50 15 Z" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1.5" />
-                        <path d="M15 50 Q 50 15 85 50 Q 50 85 15 50 Z" fill="none" stroke="var(--class-color, var(--color-primary))" stroke-width="1.5" />
-                        <circle cx="50" cy="50" r="5" fill="var(--class-color, var(--color-primary))" filter="drop-shadow(0 0 10px var(--class-color, var(--color-primary)))"/>
-                    </svg>
-                </div>
-                <div id="loading-message" class="loading-msg gothic-text">Gathering arcane essence from the archives...</div>
-            </div>
+        <div class="breakdown">
+          <div id="page-origin"><h3 tabindex="-1">Lineage &amp; origins</h3><p id="origin-desc"></p><p id="passive-bonus" class="inset"></p><h3>Top languages</h3><div id="top-languages"></div>
+          <h3>Soul records</h3><dl id="records"></dl><h3>Quest log</h3><ol id="quest-log"></ol></div>
+          <div id="page-lore" hidden><h3 tabindex="-1">Attribute field guide</h3><dl id="stat-guide"></dl>
+          <h3>Soul echo</h3><p id="soul-echo"></p><h3>Rune glossary</h3><p>Grimoires are repositories. Incantations are languages, rituals are pull requests, and acolytes are followers.</p>
+          <h3>Active auras</h3><p>Caffeine Resonance, Streak Flame, and Open Source Ward protect the grimoire in its lore.</p>
+          <h3>Sigils of mastery</h3><p>Logic · Systems · Stewardship · Languages</p></div>
+          <button id="turn-page">Turn page →</button>
         </div>
-
-        <!-- Error Screen -->
-        <div id="error" class="screen hidden">
-            <div class="runic-portal error-portal">
-                <div class="portal-ring inner-ring" style="border-color: var(--color-danger)"></div>
-                <div class="hero-content">
-                    <h2 id="error-title" class="gothic-title">Summoning Failed</h2>
-                    <div class="title-ornament" style="color: var(--color-danger)">☾ ✧ ☽</div>
-                    <p id="error-desc" class="lore-text">The mystical winds hold no record of this soul.</p>
-                    <button id="retry-btn" class="gothic-btn">Return to the Void</button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Card Screen (Massive RPG HUD) -->
-        <div id="card-screen" class="screen hidden">
-            
-            <!-- ===== STATE 1: CLOSED BOOK COVER ===== -->
-            <div id="grimoire-closed" class="grimoire-closed-wrapper">
-                <div class="grimoire-cover-book" id="grimoire-cover">
-                    <div class="cover-spine"></div>
-                    <div class="cover-face">
-                        <div class="cover-orb">✧</div>
-                        <h2 class="gothic-title" style="text-align:center; margin: 20px 0 8px; font-size: 1.8rem;">Tome of</h2>
-                        <h2 class="gothic-title" style="text-align:center; margin: 0 0 12px; font-size: 1.6rem; color: var(--color-primary);" id="cover-name">The Developer</h2>
-                        <p class="gothic-text" style="text-align:center; font-size: 0.8rem; opacity: 0.6; letter-spacing: 0.15em; margin-bottom: 50px;">A CHRONICLE OF COMMITS AND CURSES</p>
-                        <div class="cover-unseal-btn" id="unseal-btn">
-                            <span class="unseal-ring"></span>
-                            <span class="unseal-text">✦ Click to Unseal ✦</span>
-                        </div>
-                    </div>
-                    <div class="cover-pages-right"></div>
-                </div>
-            </div>
-
-            <!-- ===== STATE 2: OPEN BOOK ===== -->
-            <div id="character-card" class="grimoire-open-book hidden">
-                
-                <!-- BOOK GUTTER / SPINE -->
-                <div class="book-gutter"></div>
-
-                <!-- LEFT PAGE: Avatar + Stats -->
-                <div class="book-open-page left-page parchment-page">
-                    <div class="page-inner">
-                        <div class="page-top-bar">
-                            <button id="back-btn" class="parchment-btn">← Dispel</button>
-                            <span class="page-number">I</span>
-                            <div style="display: flex; gap: 8px;">
-                                <button id="export-btn" class="parchment-btn" title="Download Seal">💾</button>
-                                <button id="share-btn" class="parchment-btn">Copy Seal ✦</button>
-                            </div>
-                        </div>
-
-                        <div class="pg-header" style="text-align:center; margin-bottom: 10px;">
-                            <span id="level-display" class="pg-level">Lv. 1</span>
-                            <h2 id="card-name" class="gothic-title pg-name">Username</h2>
-                            <div class="class-badge" id="class-badge">Loading Class...</div>
-                        </div>
-
-                        <div class="pg-avatar-wrap">
-                            <div class="avatar-halo" id="avatar-halo"></div>
-                            <div id="avatar-container" class="avatar-container floating-avatar"></div>
-                        </div>
-                        <div class="fingerprint" id="fingerprint" style="text-align:center; margin: 4px 0 10px; font-size: 0.8rem;">Soul #0000</div>
-
-                        <!-- XP Bar -->
-                        <div class="pg-xp-section">
-                            <div class="pg-xp-label" id="xp-text">0 / 100 Essence</div>
-                            <div class="xp-bar-container organic-bar-container">
-                                <div id="xp-bar-fill" class="xp-bar-fill organic-bar-fill"></div>
-                            </div>
-                        </div>
-
-                        <!-- Stats Row -->
-                        <div class="pg-stats-row">
-                            <div class="pg-stat" title="Strength">
-                                <span class="stat-emoji">⚔️</span>
-                                <span class="stat-label">STR</span>
-                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-str"></div></div>
-                            </div>
-                            <div class="pg-stat" title="Intelligence">
-                                <span class="stat-emoji">🔮</span>
-                                <span class="stat-label">INT</span>
-                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-int"></div></div>
-                            </div>
-                            <div class="pg-stat" title="Wisdom">
-                                <span class="stat-emoji">📖</span>
-                                <span class="stat-label">WIS</span>
-                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-wis"></div></div>
-                            </div>
-                            <div class="pg-stat" title="Agility">
-                                <span class="stat-emoji">⚡</span>
-                                <span class="stat-label">AGI</span>
-                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-agi"></div></div>
-                            </div>
-                            <div class="pg-stat" title="Charisma">
-                                <span class="stat-emoji">✨</span>
-                                <span class="stat-label">CHA</span>
-                                <div class="stat-bar organic-bar-container"><div class="stat-fill organic-bar-fill" id="stat-cha"></div></div>
-                            </div>
-                        </div>
-
-                        <!-- Relics + Soul Records side by side -->
-                        <div class="pg-two-col" style="margin-top: 14px;">
-                            <div class="pg-col">
-                                <h4 class="pg-col-title">Equipped Relics</h4>
-                                <div class="pg-relic">🛡️ <span>Shield of Open Source</span></div>
-                                <div class="pg-relic">📜 <span>Scroll of Refactoring</span></div>
-                            </div>
-                            <div class="pg-col-divider"></div>
-                            <div class="pg-col">
-                                <h4 class="pg-col-title">Soul Records</h4>
-                                <div class="pg-record">Acolytes: <strong id="val-followers">0</strong></div>
-                                <div class="pg-record">Grimoires: <strong id="val-repos">0</strong></div>
-                                <div class="pg-record">Age: <strong id="val-age">0 yrs</strong></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- RIGHT SIDE: Flipping page system -->
-                <div class="book-right-panel">
-
-                    <!-- Static behind page (page 3 — Runes glossary) -->
-                    <div class="book-open-page right-page parchment-page right-static">
-                        <div class="page-inner">
-                            <div class="page-top-bar">
-                                <span class="page-number" style="margin: 0 auto;">III</span>
-                            </div>
-                            <h4 class="gothic-title pg-section-title">Translation of the Runes</h4>
-                            <div class="pg-glossary">
-                                <div class="pg-gloss-row"><strong>Incantations</strong><span>Programming Languages</span></div>
-                                <div class="pg-gloss-row"><strong>Rituals</strong><span>Pull Requests</span></div>
-                                <div class="pg-gloss-row"><strong>Curses</strong><span>Open Issues & Bugs</span></div>
-                                <div class="pg-gloss-row"><strong>Acolytes</strong><span>Followers</span></div>
-                                <div class="pg-gloss-row"><strong>Grimoires</strong><span>Repositories</span></div>
-                                <div class="pg-gloss-row"><strong>Essence</strong><span>Experience Points</span></div>
-                            </div>
-                            <h4 class="gothic-title pg-section-title" style="margin-top: 20px;">Active Auras</h4>
-                            <div class="pg-aura-list">
-                                <div class="pg-aura">✨ <strong>Caffeine Resonance</strong> — Heightened coding speed in bewitching hours.</div>
-                                <div class="pg-aura">🔥 <strong>Streak Flame</strong> — Eternal fire of consistent contributions.</div>
-                                <div class="pg-aura">🛡️ <strong>Open Source Ward</strong> — Protection against merge conflicts.</div>
-                            </div>
-
-                            <h4 class="gothic-title pg-section-title" style="margin-top: 20px;">Recent Manifestations</h4>
-                            <div id="recent-manifestations" class="pg-activity-list">
-                                <div class="pg-activity-item">Searching for traces of code...</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Flipping page (page 2 front / page 2 back) -->
-                    <div class="book-flip-page" id="right-flip">
-                        
-                        <!-- FRONT: Lineage + Relics/Records + Turn btn -->
-                        <div class="flip-face flip-front parchment-page">
-                            <div class="page-inner">
-                                <div class="page-top-bar">
-                                    <span class="page-number" style="margin: 0 auto;">II</span>
-                                </div>
-                                <h4 class="gothic-title pg-section-title">Lineage & Origins</h4>
-                                <p class="pg-origin-text" id="origin-desc">Your dominant essence is X — forging you into a [Class].</p>
-                                <div id="top-languages" class="lang-tags" style="margin: 12px 0; display: flex; flex-wrap: wrap; gap: 6px;"></div>
-                                <p class="pg-passive" id="passive-bonus">✦ Passive: +20% XP from X commits</p>
-
-                                <div class="pg-divider"></div>
-
-                                <h4 class="gothic-title pg-section-title">Arcane Attributes</h4>
-                                <div class="pg-attr-mini">
-                                    <div class="pg-attr-row"><span>⚔️ Strength</span><small id="desc-str">0 commits forged</small></div>
-                                    <div class="pg-attr-row"><span>🔮 Intelligence</span><small id="desc-int">Mastered 0 incantations</small></div>
-                                    <div class="pg-attr-row"><span>📖 Wisdom</span><small id="desc-wis">0% rituals merged</small></div>
-                                    <div class="pg-attr-row"><span>⚡ Agility</span><small id="desc-agi">0 open curses</small></div>
-                                    <div class="pg-attr-row"><span>✨ Charisma</span><small id="desc-cha">0 stars collected</small></div>
-                                </div>
-
-                                <div class="page-bottom-bar">
-                                    <span></span>
-                                    <button class="turn-page-btn" id="next-page-btn">Turn Page ↷</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- BACK: Attribute lore -->
-                        <div class="flip-face flip-back parchment-page">
-                            <div class="page-inner">
-                                <div class="page-top-bar">
-                                    <span class="page-number" style="margin: 0 auto;">II ✦</span>
-                                </div>
-                                <div id="soul-echo" style="font-style: italic; font-size: 0.85rem; color: #a89880; margin-bottom: 20px; text-align: center; line-height: 1.4;">Resonating with the void...</div>
-                                <h4 class="gothic-title pg-section-title">The Five Pillars</h4>
-                                <div class="pg-lore-list">
-                                    <div class="pg-lore-item">
-                                        <div class="pg-lore-heading">⚔️ Strength (STR)</div>
-                                        <p>The raw physical force of your code — the sheer volume of commits you have forged in the fires of your repositories.</p>
-                                    </div>
-                                    <div class="pg-lore-item">
-                                        <div class="pg-lore-heading">🔮 Intelligence (INT)</div>
-                                        <p>The breadth of arcane knowledge — the diversity of programming incantations you have mastered across your grimoires.</p>
-                                    </div>
-                                    <div class="pg-lore-item">
-                                        <div class="pg-lore-heading">📖 Wisdom (WIS)</div>
-                                        <p>The success of your collaborative rituals — the percentage of pull requests blessed by elder maintainers.</p>
-                                    </div>
-                                    <div class="pg-lore-item">
-                                        <div class="pg-lore-heading">⚡ Agility (AGI)</div>
-                                        <p>Your swiftness in resolving curses — a high burden of open issues weighs down your movements in the realm.</p>
-                                    </div>
-                                    <div class="pg-lore-item">
-                                        <div class="pg-lore-heading">✨ Charisma (CHA)</div>
-                                        <p>Your magnetic presence — measured by the stars that fellow travelers have bestowed upon your public grimoires.</p>
-                                    </div>
-                                </div>
-
-                                <div class="pg-divider" style="margin: 15px 0;"></div>
-                                <h4 class="gothic-title pg-section-title">Sigils of Mastery</h4>
-                                <div class="sigils-row" style="display: flex; justify-content: space-around; font-size: 1.5rem; opacity: 0.6;">
-                                    <span title="Master of Logic">🧙‍♂️</span>
-                                    <span title="Architect of Systems">🏛️</span>
-                                    <span title="Guardian of the Repo">⚔️</span>
-                                    <span title="Speaker of Tongues">🗣️</span>
-                                </div>
-                                <div class="page-bottom-bar">
-                                    <button class="turn-page-btn" id="prev-page-btn">↶ Turn Back</button>
-                                    <span></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div><!-- end .book-right-panel -->
-            </div><!-- end #character-card -->
-
-        </div>
-    </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script type="module" src="scripts/main.js"></script>
-    <script>
-        // ── PAGE FLIP ──────────────────────────────────────────────
-        const rightFlip = document.getElementById('right-flip');
-        const charCard  = document.getElementById('character-card');
-        
-        document.getElementById('next-page-btn').addEventListener('click', () => {
-            rightFlip.classList.add('flipped');
-            charCard.classList.add('is-flipped');
-        });
-        
-        document.getElementById('prev-page-btn').addEventListener('click', () => {
-            rightFlip.classList.remove('flipped');
-            charCard.classList.remove('is-flipped');
-        });
-
-        // ── GRIMOIRE OPEN/CLOSE ────────────────────────────────────
-        const grimoireClosed = document.getElementById('grimoire-closed');
-        const grimoireOpen   = document.getElementById('character-card');
-        const coverName      = document.getElementById('cover-name');
-        const usernameInput  = document.getElementById('github-username');
-
-        document.getElementById('unseal-btn').addEventListener('click', () => {
-            grimoireClosed.classList.add('unsealing');
-            setTimeout(() => {
-                grimoireClosed.classList.add('hidden');
-                grimoireOpen.classList.remove('hidden');
-                grimoireOpen.classList.add('opening');
-                setTimeout(() => grimoireOpen.classList.remove('opening'), 800);
-            }, 600);
-        });
-
-        document.getElementById('back-btn').addEventListener('click', () => {
-            grimoireOpen.classList.add('hidden');
-            grimoireClosed.classList.remove('hidden', 'unsealing');
-            rightFlip.classList.remove('flipped');
-        });
-
-        // Observer: reset on card screen shown
-        const cardScreen = document.getElementById('card-screen');
-        const observer = new MutationObserver(() => {
-            if (!cardScreen.classList.contains('hidden')) {
-                grimoireClosed.classList.remove('hidden', 'unsealing');
-                grimoireOpen.classList.add('hidden');
-                rightFlip.classList.remove('flipped');
-                const cardNameEl = document.getElementById('card-name');
-                if (usernameInput && usernameInput.value) {
-                    coverName.textContent = usernameInput.value;
-                } else if (cardNameEl && cardNameEl.textContent !== 'Username') {
-                    coverName.textContent = cardNameEl.textContent;
-                }
-            }
-        });
-        observer.observe(cardScreen, { attributes: true });
-    </script>
-</body>
-</html>
+      </article>
+      <p id="action-status" role="status"></p>
+  </section>
+</main>
+<footer class="foot"><span>DevQuest</span><span>Built on public GitHub data</span></footer>
+<div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+</body></html>

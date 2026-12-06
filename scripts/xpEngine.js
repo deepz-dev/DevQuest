@@ -1,15 +1,18 @@
+/** Return the cumulative XP threshold for a level. */
 export function xpForLevel(n) {
     return Math.floor(100 * Math.pow(n, 1.5));
 }
 
+/** Map cumulative XP to a playable level from 1 through 100. */
 export function getLevel(totalXP) {
     let level = 1;
-    while (xpForLevel(level + 1) <= totalXP) {
+    while (level < 100 && xpForLevel(level + 1) <= totalXP) {
         level++;
     }
-    return Math.min(level, 100);
+    return level;
 }
 
+/** Derive character attributes and level progress from a GitHub response snapshot. */
 export function calculateStats(user, repos, events) {
     // 1. STR: Commit volume
     const pushEvents = events.filter(e => e.type === 'PushEvent');
@@ -22,17 +25,17 @@ export function calculateStats(user, repos, events) {
     const statINT = Math.min(uniqueLanguages * 10, 100);
 
     // 3. WIS: PR quality
-    const prEvents = events.filter(e => e.type === 'PullRequestEvent' && e.payload.action === 'closed');
+    const prEvents = events.filter(e => e.type === 'PullRequestEvent' && e.payload?.action === 'closed');
     const mergedPRs = prEvents.filter(e => e.payload.pull_request && e.payload.pull_request.merged).length;
     const totalPRs = prEvents.length;
     const statWIS = totalPRs === 0 ? 50 : (mergedPRs / totalPRs) * 100;
 
     // 4. AGI: Responsiveness
-    const totalOpenIssues = nonForkRepos.reduce((acc, r) => acc + r.open_issues_count, 0);
+    const totalOpenIssues = nonForkRepos.reduce((acc, r) => acc + (r.open_issues_count ?? 0), 0);
     const statAGI = nonForkRepos.length === 0 ? 50 : Math.max(0, 100 - (totalOpenIssues / nonForkRepos.length * 5));
 
     // 5. CHA: Influence
-    const totalStars = repos.reduce((acc, r) => acc + r.stargazers_count, 0);
+    const totalStars = repos.reduce((acc, r) => acc + (r.stargazers_count ?? 0), 0);
     const followers = user.followers || 0;
     const chaScore = totalStars + followers * 2;
     const statCHA = Math.min(Math.log10(chaScore + 1) / Math.log10(5000) * 100, 100);
@@ -55,8 +58,8 @@ export function calculateStats(user, repos, events) {
         }
     }
 
-    const closedIssues = events.filter(e => e.type === 'IssuesEvent' && e.payload.action === 'closed').length;
-    const totalForks = repos.reduce((acc, r) => acc + r.forks_count, 0);
+    const closedIssues = events.filter(e => e.type === 'IssuesEvent' && e.payload?.action === 'closed').length;
+    const totalForks = repos.reduce((acc, r) => acc + (r.forks_count ?? 0), 0);
 
     const baseXP = (strRaw * 10) +
                    (mergedPRs * 50) +
@@ -76,8 +79,10 @@ export function calculateStats(user, repos, events) {
 
     const totalXP = Math.floor(baseXP * streakBonus * accountAgeBonus);
     const level = getLevel(totalXP);
-    const xpIntoLevel = totalXP - xpForLevel(level);
-    const xpForNextLevel = xpForLevel(level + 1) - xpForLevel(level);
+    // Characters start at level one, including accounts below the first threshold.
+    const levelStart = level === 1 ? 0 : xpForLevel(level);
+    const xpIntoLevel = totalXP - levelStart;
+    const xpForNextLevel = xpForLevel(level + 1) - levelStart;
 
     return {
         statSTR,
@@ -90,6 +95,7 @@ export function calculateStats(user, repos, events) {
         mergedPRs,
         totalPRs,
         totalOpenIssues,
+        originalRepoCount: nonForkRepos.length,
         totalStars,
         followers,
         totalXP,
