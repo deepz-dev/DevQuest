@@ -81,10 +81,16 @@ Then visit `http://localhost:5500`.
 
 ## XP Formula
 
-XP is derived purely from your recent public activity:
-- Base XP from PushEvents, Merged PRs, Closed Issues, Stars, Forks, and Followers.
-- Multipliers for Contribution Streak and Account Age.
-- The Leveling Curve is exponential: `XP = Math.floor(100 * Math.pow(Level, 1.5))`
+XP uses the sampled original repositories, public events and follower count. The character sheet shows the contribution of each category.
+
+| Category | Calculation |
+| --- | --- |
+| Building | 24 × original projects (up to 100) + 12 × pushes |
+| Teamwork | 55 × confirmed merges + 22 × reviews + 18 × closed issues |
+| Exploration | 35 × distinct public workdays in the last 30 UTC dates + 30 × primary languages |
+| Renown | Round 240 × ln(1 + original-project stars + 2 × original-project forks + followers) |
+
+Level one starts at zero. Subsequent level thresholds use `floor(100 × level^1.5)`, up to level 100. The **Stat guide** explains the five attributes using the current character’s evidence. The GitHub endpoints provide up to 100 repos and 100 recent events, so a later lookup may yield a different snapshot.
 
 ---
 

@@ -9,8 +9,17 @@ export class RateLimitError extends Error {
     }
 }
 
+/** A request could not reach GitHub or receive a complete response. */
+export class ConnectionError extends Error {}
+
 async function fetchWithHandling(url, signal) {
-    const response = await fetch(url, { signal });
+    let response;
+    try {
+        response = await fetch(url, { signal: AbortSignal.any([signal || new AbortController().signal, AbortSignal.timeout(10000)]) });
+    } catch (error) {
+        signal?.throwIfAborted();
+        throw new ConnectionError('GitHub request failed', { cause: error });
+    }
     if (response.status === 404) throw new UserNotFoundError();
     if (response.status === 403 || response.status === 429) {
         const after = response.headers.get('Retry-After');
@@ -19,7 +28,12 @@ async function fetchWithHandling(url, signal) {
         throw new RateLimitError(retryAt || reset || null);
     }
     if (!response.ok) throw new Error(`GitHub returned HTTP ${response.status}.`);
-    return response.json();
+    try { return await response.json(); }
+    catch (error) {
+        signal?.throwIfAborted();
+        if (error instanceof TypeError || error.name === 'TimeoutError') throw new ConnectionError('Incomplete GitHub response', { cause: error });
+        throw error;
+    }
 }
 
 /** Fetch a public GitHub profile. */

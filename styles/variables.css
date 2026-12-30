@@ -1,18 +1,19 @@
-@font-face { font-family: 'Cinzel'; src: url('./cinzel-latin.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: 'Inter'; src: url('./inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; src: url('./barlow-condensed-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('./space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 :root {
   color-scheme: dark;
-  --bg: #101816;
-  --panel: #19231f;
-  --deep: #131c19;
-  --raised: #213029;
-  --track: #34453c;
-  --line: #39483e;
-  --edge: #738575;
-  --ink: #f1efe3;
-  --muted: #bbc5b9;
-  --sage: #c4d89e;
-  --gold: #dec48f;
+  --bg: #0c0c19;
+  --panel: #1e1b33;
+  --deep: #151426;
+  --raised: #29243e;
+  --track: #3a3653;
+  --line: #363149;
+  --edge: #766e89;
+  --ink: #fcf0e6;
+  --muted: #c5bed3;
+  --accent: #ffcaad;
+  --thread: #b6acff;
+  --gold: #f4c8a8;
   --danger: #ffb5a3;
   --color-mage: #d3b7fa;
   --color-warrior: #9edbc8;
@@ -20,8 +21,8 @@
   --color-knight: #b9d7e5;
   --color-paladin: #acbfff;
   --color-wanderer: #e7b9cf;
-  --font-display: 'Cinzel', Georgia, serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', Impact, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
   --xs: .75rem;
   --sm: .875rem;
   --base: 1rem;
@@ -42,9 +43,10 @@
   --container: 73rem;
   --tap: 2.75rem;
   --radius: .45rem;
+  --pill: 100vmax;
   --round: 50%;
-  --shadow: 0 1rem 3.5rem #080e0b66;
-  --ring: 0 0 0 3px #c4d89e42;
+  --shadow: 0 1rem 3.5rem #04020d80;
+  --ring: 0 0 0 3px #c9b7ff42;
   --z-exit: 1;
   --z-tip: 2;
   --ease-out: cubic-bezier(.2,.75,.25,1);
@@ -56,4 +58,8 @@
   --dur-read: 800ms;
   --dur-feedback: 1600ms;
   --dur-ambient: 4800ms;
+  --dur-arrival: 1450ms;
+  --dur-drift: 7s;
+  --dur-orbit: 48s;
+  --dur-sky: 16s;
 }

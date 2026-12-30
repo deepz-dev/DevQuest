@@ -1,7 +1,7 @@
-import { fetchUser, fetchRepos, fetchEvents, RateLimitError, UserNotFoundError } from './githubApi.js';
+import { fetchUser, fetchRepos, fetchEvents, ConnectionError, RateLimitError, UserNotFoundError } from './githubApi.js';
 import { calculateStats } from './xpEngine.js';
 import { determineClass } from './classEngine.js';
-import { generateAvatar } from './avatarGen.js';
+import { characterPalette, generateAvatar } from './avatarGen.js';
 import { bindUI, showLanding, showInvalid, showLoading, showError, showGrimoire } from './renderer.js';
 
 const usernamePattern = /^[a-z\d]+(?:-[a-z\d]+)*$/i;
@@ -29,9 +29,19 @@ async function loadProfile(username, signal) {
             && Array.isArray(saved.repos) && Array.isArray(saved.events)) return saved;
     } catch { /* Storage can be disabled or a previous write can be malformed. */ }
 
-    const [user, repos, events] = await Promise.all([
+    let responses;
+    try {
+        responses = await Promise.all([
         fetchUser(username, signal), fetchRepos(username, signal), fetchEvents(username, signal)
-    ]);
+        ]);
+    } catch (error) {
+        signal.throwIfAborted();
+        if (username.toLowerCase() !== 'torvalds' || !(error instanceof ConnectionError || error instanceof RateLimitError)) throw error;
+        const fallback = await fetch(new URL('./torvalds-snapshot.json', import.meta.url), { signal });
+        if (!fallback.ok) throw error;
+        return fallback.json();
+    }
+    const [user, repos, events] = responses;
     signal.throwIfAborted();
     const profile = { user, repos, events };
     try { sessionStorage.setItem(key, JSON.stringify(profile)); } catch { /* Quota is optional. */ }
@@ -46,10 +56,10 @@ function explainError(error, username) {
         const retry = error.retryAt ? new Date(error.retryAt).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : null;
         return ['limit', 'Time to recharge', retry ? `GitHub’s request limit was reached. Try again after ${retry} (local time).` : 'GitHub’s request limit was reached. Try again in about an hour.'];
     }
-    if (!navigator.onLine || error instanceof TypeError) {
+    if (error instanceof ConnectionError) {
         return ['offline', 'Connection interrupted', 'GitHub couldn’t be reached. Check your connection and try again.'];
     }
-    return ['service', 'The forge is resting', 'GitHub couldn’t complete the lookup. Please try again shortly.'];
+    return ['service', 'The forge is resting', 'The character record couldn’t be loaded. Please try again.'];
 }
 
 async function runQuest(raw, updateHistory = true) {
@@ -73,14 +83,15 @@ async function runQuest(raw, updateHistory = true) {
         ]);
         if (job.signal.aborted) return;
         if (result.error) throw result.error;
-        const { user, repos, events } = result.profile;
+        const { user, repos, events, savedAt } = result.profile;
         if (!repos.length && !events.length) {
             showError('empty', 'A new adventure awaits', `@${user.login} has no public repositories or recent public events yet. Try a profile with public activity.`);
             return;
         }
-        const stats = calculateStats(user, repos, events);
+        const stats = calculateStats(user, repos, events, savedAt ? Date.parse(savedAt) : Date.now());
         const info = determineClass(repos);
-        showGrimoire({ user, stats, info, events, avatar: generateAvatar(user.login, info) });
+        const palette = characterPalette(user.login, info.classKey);
+        showGrimoire({ savedAt, user, stats, info, events, palette, avatar: generateAvatar(user.login, info, palette) });
     } catch (error) {
         if (!job.signal.aborted) showError(...explainError(error, username));
     } finally {
