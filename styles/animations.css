@@ -1,47 +1,34 @@
-@keyframes orbit { to { transform: rotate(1turn); } }
-@keyframes breathe { from { opacity: .36; } to { opacity: .96; } }
-@keyframes levitate {
-  0%, 100% { transform: translateY(4px) rotate(-1.5deg); }
-  50% { transform: translateY(-10px) rotate(2deg); }
+@keyframes waiting { from { background-color: #22304f; } to { background-color: #1f7a3a; } }
+@keyframes rise { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes arrive { from { opacity: 0; } }
+@keyframes slide { from { transform: translateX(100%); } }
+@keyframes climb { from { transform: translateY(100%); } }
+@keyframes fill { from { background-size: 0 100%, auto; } }
+
+#world { transition: opacity .7s ease-out; }
+#world:not([data-ready]) { opacity: 0; }
+
+/* One entrance per screen: words settle, then the scene takes over. */
+body:not(.still) .title:not([hidden]) > * { animation: rise .55s var(--ease) both; }
+body:not(.still) .title > :nth-child(2) { animation-delay: .07s; }
+body:not(.still) .title > :nth-child(3) { animation-delay: .14s; }
+body:not(.still) .title > :nth-child(4) { animation-delay: .21s; }
+body:not(.still) .hero > span, body:not(.still) .caption { animation: arrive .6s ease-out 1.5s both; }
+@keyframes grow { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+@keyframes stack { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+body:not(.still) .panel { animation: slide .5s var(--ease) both; }
+body:not(.still) .skyline.upright { animation: grow .5s steps(4) .45s both; }
+body:not(.still) .skyline.level { animation: stack .5s steps(4) .45s both; }
+body:not(.still) .meter { animation: fill .7s steps(20) .45s both; }
+body:not(.still) .stat:nth-of-type(2) .meter { animation-delay: .53s; }
+body:not(.still) .stat:nth-of-type(3) .meter { animation-delay: .61s; }
+body:not(.still) .stat:nth-of-type(4) .meter { animation-delay: .69s; }
+body:not(.still) .stat:nth-of-type(5) .meter { animation-delay: .77s; }
+
+@media (max-width: 860px) and (max-aspect-ratio: 6/5) {
+  body:not(.still) .panel { animation-name: climb; }
 }
-@keyframes aurora { from { transform: translate(-3%, 0) scale(.96); } to { transform: translate(3%, -3%) scale(1.08); } }
-@keyframes glimmer { 0%, 65%, 100% { opacity: .25; transform: scale(.6); } 80% { opacity: 1; transform: scale(1.3); } }
-@media (prefers-reduced-motion: no-preference) {
-  .levitating, .satellites { transform-box: fill-box; transform-origin: center; animation: levitate var(--dur-ambient) ease-in-out infinite; }
-  .satellites { animation-duration: var(--dur-drift); animation-direction: reverse; }
-  .celestial-ring { transform-origin: 320px 228px; animation: orbit var(--dur-orbit) linear infinite; }
-  .glint { transform-box: fill-box; transform-origin: center; animation: glimmer var(--dur-ambient) ease-in-out infinite; }
-  .realm-sky::before { animation: aurora var(--dur-sky) ease-in-out infinite alternate; }
-  .energy-column, .orbital-thread, .skeleton { animation: breathe var(--dur-feedback) ease-in-out infinite alternate; }
-  .gate-mark::before, .gate-mark::after, .summon-gate::before, .summon-gate::after, .seal::before, .portrait::after { animation: orbit var(--dur-drift) linear infinite; }
-  .gate-mark::after, .summon-gate::after { animation-duration: var(--dur-feedback); animation-direction: reverse; }
-  .portrait::after { animation-duration: var(--dur-orbit); }
-  .seal .compass-mark { animation: levitate var(--dur-ambient) ease-in-out infinite; }
-  .still :is(.levitating, .satellites, .celestial-ring, .glint, .energy-column, .orbital-thread, .seal .compass-mark),
-  .still .realm-sky::before, .still .seal::before, .still .portrait::after { animation-play-state: paused; }
-  button, .relic { transition: transform var(--dur-fast) var(--ease-out); }
-  button:active:enabled { transform: translateY(1px); }
-  @media (hover: hover) {
-    button:hover:enabled, .relic:hover { transform: translateY(-2px); }
-  }
-}
-@keyframes spell-hover { 50% { transform: translate(-2px,-13px) rotate(-3deg); } }
-@keyframes battle-breath { 45% { transform: translateX(5px) skewX(-4deg) scale(1.035,.944); } }
-@keyframes shield-watch { 45%,60% { transform: translateX(-4px) skewX(4deg) scaleY(.952); } }
-@keyframes spirit-sway { 50% { transform: rotate(-5deg) translateY(-4px); } }
-@keyframes dawn-salute { 55% { transform: scaleY(1.037) rotate(-2deg); } }
-@keyframes ranger-scan { 45%,60% { transform: translateX(4px) skewX(-5deg) scaleY(.94); } }
-@keyframes cloth-lift { 50% { transform: skewX(-6deg) rotate(3deg); } }
-@keyframes channel { 50% { transform: translateY(-6px) rotate(45deg) scale(1.25); opacity: .65; } }
-@media (prefers-reduced-motion: no-preference) {
-  .actor, .cape, .spell { transform-box: fill-box; transform-origin: center bottom; }
-  .avatar-mage .actor { animation: spell-hover 2.6s ease-in-out infinite; }
-  .avatar-warrior .actor { animation: battle-breath 1.9s ease-in-out infinite; }
-  .avatar-knight .actor { animation: shield-watch 3s ease-in-out infinite; }
-  .avatar-shaman .actor { animation: spirit-sway 3.4s ease-in-out infinite; }
-  .avatar-paladin .actor { animation: dawn-salute 3.2s ease-in-out infinite; }
-  .avatar-wanderer .actor { animation: ranger-scan 2.3s ease-in-out infinite; }
-  .avatar .cape { transform-origin: center top; animation: cloth-lift 2.9s ease-in-out infinite; }
-  .avatar .spell { transform-origin: center; animation: channel 1.3s ease-in-out infinite; }
-  .still .avatar :is(.actor,.cape,.spell) { animation-play-state: paused; }
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

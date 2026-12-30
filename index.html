@@ -2,120 +2,164 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DevQuest · GitHub Character Forge</title>
-  <meta name="description" content="Forge an RPG character from your public GitHub activity. Discover your class, stats, and personalized avatar, then share your character card.">
-  <meta name="theme-color" content="#0c0c19">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DevQuest · Meet your GitHub hero</title>
+  <meta name="description" content="Enter a GitHub username and meet the hero behind it. Languages pick the class, public activity sets the level, and every hero has a realm of its own.">
+  <meta name="theme-color" content="#0a1024">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="DevQuest · GitHub Character Forge">
-  <meta property="og:description" content="Turn a GitHub username into an RPG character card.">
+  <meta property="og:title" content="DevQuest · Meet your GitHub hero">
+  <meta property="og:description" content="Six heroes are waiting at the campfire. One of them is you.">
   <meta property="og:image" content="https://deepz-dev.github.io/DevQuest/styles/quest-preview.png">
-  <meta property="og:image:alt" content="The floating crystal of the DevQuest character forge">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Six block-built heroes around a campfire, camped on a GitHub contribution graph at night">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="DevQuest · GitHub Character Forge">
-  <meta name="twitter:description" content="Discover your developer class and share your character card.">
+  <meta name="twitter:title" content="DevQuest · Meet your GitHub hero">
+  <meta name="twitter:description" content="Six heroes are waiting at the campfire. One of them is you.">
   <meta name="twitter:image" content="https://deepz-dev.github.io/DevQuest/styles/quest-preview.png">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b182f'/%3E%3Cpath d='M8 24l11-11m-8 0 8 8m-5-8 9-9 4-1-1 5-9 9' fill='%23ffcaab' stroke='%23ffcaab' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-1.5 -1.5 12 12'%3E%3Cpath fill='%230a1024' d='M-1.5-1.5h12v12h-12z'/%3E%3Cpath fill='%239be9a8' d='M7.06 0.06h.88v.88h-.88zM8.06 0.06h.88v.88h-.88zM6.06 1.06h.88v.88h-.88zM8.06 1.06h.88v.88h-.88zM5.06 2.06h.88v.88h-.88zM7.06 2.06h.88v.88h-.88zM4.06 3.06h.88v.88h-.88zM6.06 3.06h.88v.88h-.88zM3.06 4.06h.88v.88h-.88zM5.06 4.06h.88v.88h-.88zM4.06 5.06h.88v.88h-.88z'/%3E%3Cpath fill='%2339d353' d='M7.06 1.06h.88v.88h-.88zM6.06 2.06h.88v.88h-.88zM5.06 3.06h.88v.88h-.88zM4.06 4.06h.88v.88h-.88zM3.06 5.06h.88v.88h-.88z'/%3E%3Cpath fill='%23ffb55c' d='M2.06 5.06h.88v.88h-.88zM2.06 6.06h.88v.88h-.88zM3.06 6.06h.88v.88h-.88zM1.06 7.06h.88v.88h-.88zM0.06 8.06h.88v.88h-.88z'/%3E%3Cpath fill='%231f9a48' d='M0.06 3.06h.88v.88h-.88zM0.06 4.06h.88v.88h-.88zM1.06 4.06h.88v.88h-.88zM1.06 5.06h.88v.88h-.88zM4.06 6.06h.88v.88h-.88zM3.06 7.06h.88v.88h-.88zM4.06 7.06h.88v.88h-.88zM5.06 7.06h.88v.88h-.88zM4.06 8.06h.88v.88h-.88zM5.06 8.06h.88v.88h-.88z'/%3E%3C/svg%3E">
   <link rel="preload" href="styles/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/variables.css">
-  <link rel="stylesheet" href="styles/layout.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/animations.css">
-  <script type="module" src="scripts/main.js"></script>
+  <link rel="preload" href="styles/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Raise the version when these files change, so returning visitors do not keep an old copy. -->
+  <link rel="stylesheet" href="styles/variables.css?v=2">
+  <link rel="stylesheet" href="styles/layout.css?v=2">
+  <link rel="stylesheet" href="styles/components.css?v=2">
+  <link rel="stylesheet" href="styles/animations.css?v=2">
+  <script>if (/[?&]user=/.test(location.search)) document.documentElement.dataset.deep = '';</script>
+  <script type="module" src="scripts/main.js?v=2"></script>
+  <!-- The scene's own modules, listed so they load together instead of one after another. -->
+  <link rel="modulepreload" href="scripts/world.js">
+  <link rel="modulepreload" href="scripts/stage.js">
+  <link rel="modulepreload" href="scripts/shaders.js">
+  <link rel="modulepreload" href="scripts/voxel.js">
+  <link rel="modulepreload" href="scripts/heroes.js">
+  <link rel="modulepreload" href="scripts/realms.js">
+  <link rel="modulepreload" href="scripts/sketch.js">
 </head>
-<body>
-  <div class="realm-sky" aria-hidden="true"><canvas id="realm-field"></canvas></div>
-  <dialog id="arrival" class="arrival" open aria-labelledby="arrival-title">
-    <div class="arrival-inner"><div class="gate-mark"><svg class="compass-mark" viewBox="0 0 80 80" aria-hidden="true" fill="none"><path d="m40 4 21 36-21 36-21-36z" stroke="currentColor"/><path d="m40 14 11 26-11 23-11-23z" fill="currentColor"/><path d="m12 40 10-4m36 0 10 4-10 4m-36 0-10-4" stroke="currentColor"/></svg></div><div class="arrival-brand" id="arrival-title">DevQuest</div>
-    <p>Opening the realm…</p><span class="arrival-track" aria-hidden="true"><i></i></span><button id="skip-arrival" autofocus>Skip intro <span aria-hidden="true">→</span></button></div>
-  </dialog>
-<header class="mast"><div class="mast-inner">
-  <a class="brand" href="?" id="home-link" aria-label="DevQuest home"><span class="brand-mark" aria-hidden="true"><svg class="compass-mark" viewBox="0 0 80 80" aria-hidden="true" fill="none"><path d="m40 4 21 36-21 36-21-36z" stroke="currentColor"/><path d="m40 14 11 26-11 23-11-23z" fill="currentColor"/><path d="m12 40 10-4m36 0 10 4-10 4m-36 0-10-4" stroke="currentColor"/></svg></span> DevQuest</a>
-  <div class="mast-actions"><button type="button" id="sound" aria-pressed="false" title="Enable sound"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10h4l5-4v12l-5-4H3z"/><path class="wave" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="mute" d="m16 9 5 6m0-6-5 6"/></svg></button><button id="ambience" type="button" aria-pressed="false" aria-label="Pause ambient motion" title="Pause ambient motion"><span aria-hidden="true">Ⅱ</span></button><a class="source" href="https://github.com/deepz-dev/DevQuest" aria-label="View source on GitHub">Source <span aria-hidden="true">↗</span></a></div>
-</div></header>
-<main id="app">
-  <section id="landing" class="screen" aria-labelledby="hero-title">
-    <div class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="rule"></span> The character forge</p>
-        <h1 id="hero-title" tabindex="-1">Your code.<br><em>Your legend.</em></h1>
-        <p class="intro">Summon an RPG character from your GitHub activity. Your languages shape its class. Your history gives it power.</p>
-        <form id="username-form" novalidate>
-          <label for="username-input">GitHub username</label>
-          <div class="form-row"><div class="field"><span aria-hidden="true">@</span><input id="username-input" name="user" placeholder="username" required autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="validation"></div>
-          <button id="begin-btn" class="primary">Summon <span aria-hidden="true">→</span></button></div>
-          <p id="validation" class="validation" role="alert"></p>
-        </form>
-        <div class="examples"><span>Try a profile</span><button data-example="torvalds">torvalds</button><button data-example="gaearon">gaearon</button></div>
-      </div>
-      <div class="sanctum"><div class="relic-parallax"><svg class="relic-world" viewBox="0 0 640 480" role="img" aria-label="A many-faceted violet crystal floats above a fractured stone altar inside an astronomical seal" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<radialGradient id="aura"><stop stop-color="#8981ff" stop-opacity=".52"/><stop offset=".45" stop-color="#6550bf" stop-opacity=".25"/><stop offset="1" stop-color="#493a7a" stop-opacity="0"/></radialGradient>
-<linearGradient id="prism-light" x2=".8" y2="1"><stop stop-color="#dffbff"/><stop offset=".45" stop-color="#ada5ff"/><stop offset="1" stop-color="#493594"/></linearGradient>
-<linearGradient id="prism-shadow" x2=".5" y2="1"><stop stop-color="#a4cafa"/><stop offset=".45" stop-color="#6463bc"/><stop offset="1" stop-color="#24254d"/></linearGradient>
-<linearGradient id="prism-face" x2=".65" y2="1"><stop stop-color="#fff0e5"/><stop offset=".38" stop-color="#c6c5ff"/><stop offset="1" stop-color="#8980f6"/></linearGradient>
-<linearGradient id="prism-base" x2="1" y2="1"><stop stop-color="#6770b9"/><stop offset=".65" stop-color="#7464df"/><stop offset="1" stop-color="#d0afff"/></linearGradient>
-<linearGradient id="stream" x2="0" y2="1"><stop stop-color="#f5c7b5" stop-opacity="0"/><stop offset=".52" stop-color="#bcadff" stop-opacity=".85"/><stop offset="1" stop-color="#d5abff" stop-opacity="0"/></linearGradient>
-<g id="prism">
-<path fill="url(#prism-light)" d="m-12-135 43 59 20 75-43 108-39-51-24-68z"/>
-<path fill="url(#prism-shadow)" d="m-12-135 10 112-29 79-24-68z"/>
-<path fill="url(#prism-face)" d="m-12-135 43 59-12 64-21-11z"/>
-<path fill="#857afc" d="m31-76 20 75-32-11z"/><path fill="#7963e9" d="m19-12 32 11L8 107z"/>
-<path fill="url(#prism-base)" d="m-2-23 21 11-11 119-39-51z"/>
-<path fill="#bfd2ff" opacity=".52" d="m-12-135 10 112-7-1zM19-12 8 107l7-90z"/>
-<g fill="none" stroke="#d4daff" stroke-width=".8" opacity=".86"><path d="m-12-135 10 112 21 11 12-64m-33 53-29 79M19-12 8 107"/><path d="m-40-32 28-70-7 47m30 99 14-36" opacity=".48"/></g>
-<path fill="none" stroke="#cedbff" stroke-width="1.2" d="m-12-135 43 59 20 75-43 108-39-51-24-68z"/>
-</g></defs>
-<ellipse cx="320" cy="224" rx="314" ry="229" fill="url(#aura)"/>
-<g fill="#d6d8ff" opacity=".75"><circle cx="308" cy="59" r="0.9"/><circle cx="81" cy="408" r="0.8"/><circle cx="321" cy="310" r="0.8"/><circle cx="394" cy="95" r="0.9"/><circle cx="42" cy="196" r="0.8"/><circle cx="464" cy="96" r="0.7"/><circle cx="523" cy="312" r="1.2"/><circle cx="579" cy="278" r="1.1"/><circle cx="571" cy="72" r="1.1"/><circle cx="43" cy="224" r="1.1"/><circle cx="288" cy="421" r="0.7"/><circle cx="568" cy="51" r="0.9"/><circle cx="36" cy="407" r="0.9"/><circle cx="195" cy="434" r="0.7"/><circle cx="419" cy="343" r="1.5"/><circle cx="316" cy="424" r="1.5"/><circle cx="161" cy="311" r="1.2"/><circle cx="561" cy="434" r="0.9"/><circle cx="510" cy="263" r="1.1"/><circle cx="75" cy="215" r="1.3"/><circle cx="461" cy="142" r="1.4"/><circle cx="315" cy="252" r="1.5"/><circle cx="524" cy="345" r="0.8"/><circle cx="454" cy="90" r="0.7"/><circle cx="143" cy="3" r="0.5"/><circle cx="404" cy="270" r="1.3"/><circle cx="339" cy="417" r="1.3"/><circle cx="588" cy="165" r="0.6"/><circle cx="426" cy="266" r="1.5"/><circle cx="191" cy="431" r="1.5"/><circle cx="249" cy="175" r="1.2"/><circle cx="234" cy="36" r="1.4"/><circle cx="147" cy="263" r="0.7"/><circle cx="69" cy="345" r="1.2"/><circle cx="152" cy="396" r="1.1"/><circle cx="325" cy="352" r="0.7"/><circle cx="450" cy="393" r="0.7"/><circle cx="187" cy="349" r="0.9"/><circle cx="136" cy="340" r="0.9"/><circle cx="319" cy="167" r="0.7"/><circle cx="351" cy="414" r="1.4"/><circle cx="550" cy="74" r="1.2"/><circle cx="481" cy="123" r="0.9"/><circle cx="359" cy="199" r="0.6"/><circle cx="476" cy="290" r="1.4"/><circle cx="145" cy="209" r="1.4"/><circle cx="486" cy="344" r="0.9"/><circle cx="274" cy="177" r="0.6"/><circle cx="40" cy="193" r="0.8"/><circle cx="40" cy="180" r="0.8"/><circle cx="445" cy="314" r="1.5"/><circle cx="167" cy="164" r="1.2"/></g>
-<g class="celestial-ring"><g fill="none" stroke="#b6b0ed"><circle cx="320" cy="228" r="180" opacity=".19"/><circle cx="320" cy="228" r="164" stroke-dasharray="243 45 82 145" opacity=".33"/><path d="M320.0 53.0l0.0 -8.0M335.3 53.7l0.2 -2.0M350.4 55.7l0.3 -2.0M365.3 59.0l0.5 -1.9M379.9 63.6l0.7 -1.9M394.0 69.4l0.8 -1.8M407.5 76.4l4.0 -6.9M420.4 84.6l1.1 -1.6M432.5 93.9l1.3 -1.5M443.7 104.3l1.4 -1.4M454.1 115.5l1.5 -1.3M463.4 127.6l1.6 -1.1M471.6 140.5l6.9 -4.0M478.6 154.0l1.8 -0.8M484.4 168.1l1.9 -0.7M489.0 182.7l1.9 -0.5M492.3 197.6l2.0 -0.3M494.3 212.7l2.0 -0.2M495.0 228.0l8.0 -0.0M494.3 243.3l2.0 0.2M492.3 258.4l2.0 0.3M489.0 273.3l1.9 0.5M484.4 287.9l1.9 0.7M478.6 302.0l1.8 0.8M471.6 315.5l6.9 4.0M463.4 328.4l1.6 1.1M454.1 340.5l1.5 1.3M443.7 351.7l1.4 1.4M432.5 362.1l1.3 1.5M420.4 371.4l1.1 1.6M407.5 379.6l4.0 6.9M394.0 386.6l0.8 1.8M379.9 392.4l0.7 1.9M365.3 397.0l0.5 1.9M350.4 400.3l0.3 2.0M335.3 402.3l0.2 2.0M320.0 403.0l0.0 8.0M304.7 402.3l-0.2 2.0M289.6 400.3l-0.3 2.0M274.7 397.0l-0.5 1.9M260.1 392.4l-0.7 1.9M246.0 386.6l-0.8 1.8M232.5 379.6l-4.0 6.9M219.6 371.4l-1.1 1.6M207.5 362.1l-1.3 1.5M196.3 351.7l-1.4 1.4M185.9 340.5l-1.5 1.3M176.6 328.4l-1.6 1.1M168.4 315.5l-6.9 4.0M161.4 302.0l-1.8 0.8M155.6 287.9l-1.9 0.7M151.0 273.3l-1.9 0.5M147.7 258.4l-2.0 0.3M145.7 243.3l-2.0 0.2M145.0 228.0l-8.0 0.0M145.7 212.7l-2.0 -0.2M147.7 197.6l-2.0 -0.3M151.0 182.7l-1.9 -0.5M155.6 168.1l-1.9 -0.7M161.4 154.0l-1.8 -0.8M168.4 140.5l-6.9 -4.0M176.6 127.6l-1.6 -1.1M185.9 115.5l-1.5 -1.3M196.3 104.3l-1.4 -1.4M207.5 93.9l-1.3 -1.5M219.6 84.6l-1.1 -1.6M232.5 76.4l-4.0 -6.9M246.0 69.4l-0.8 -1.8M260.1 63.6l-0.7 -1.9M274.7 59.0l-0.5 -1.9M289.6 55.7l-0.3 -2.0M304.7 53.7l-0.2 -2.0" opacity=".48"/></g></g>
-<g fill="none" stroke="#ddbb9c" opacity=".57"><path d="m320 30 4 10-4 10-4-10zM125 228l8-3 8 3-8 3zm373 0 8-3 8 3-8 3z"/></g>
-<g class="altar"><path fill="#343351" d="M320 360L450,365 441,377Z"/><path fill="#2d2948" d="M450,365L441,377 422,399Z"/><path fill="#232139" d="M450,365L422,399 407,417Z"/><path fill="#3b3b5b" d="M320 360L441,377 416,387Z"/><path fill="#191a31" d="M441,377L416,387 409,416Z"/><path fill="#232139" d="M441,377L409,416 401,434Z"/><path fill="#4b4668" d="M320 360L416,387 378,394Z"/><path fill="#36314c" d="M416,387L378,394 384,431Z"/><path fill="#232139" d="M416,387L384,431 384,432Z"/><path fill="#262944" d="M320 360L378,394 332,397Z"/><path fill="#2d2948" d="M378,394L332,397 350,420Z"/><path fill="#232139" d="M378,394L350,420 359,445Z"/><path fill="#41405c" d="M320 360L332,397 284,396Z"/><path fill="#191a31" d="M332,397L284,396 312,429Z"/><path fill="#232139" d="M332,397L312,429 328,439Z"/><path fill="#353652" d="M320 360L284,396 242,391Z"/><path fill="#36314c" d="M284,396L242,391 276,434Z"/><path fill="#232139" d="M284,396L276,434 296,447Z"/><path fill="#252c49" d="M320 360L242,391 209,382Z"/><path fill="#2d2948" d="M242,391L209,382 245,413Z"/><path fill="#232139" d="M242,391L245,413 268,434Z"/><path fill="#343351" d="M320 360L209,382 192,371Z"/><path fill="#191a31" d="M209,382L192,371 225,413Z"/><path fill="#232139" d="M209,382L225,413 246,437Z"/><path fill="#3b3b5b" d="M320 360L192,371 192,359Z"/><path fill="#36314c" d="M192,371L192,359 217,411Z"/><path fill="#232139" d="M192,371L217,411 234,421Z"/><path fill="#4b4668" d="M320 360L192,359 209,348Z"/><path fill="#262944" d="M320 360L209,348 242,339Z"/><path fill="#41405c" d="M320 360L242,339 284,334Z"/><path fill="#353652" d="M320 360L284,334 332,333Z"/><path fill="#252c49" d="M320 360L332,333 378,336Z"/><path fill="#343351" d="M320 360L378,336 416,343Z"/><path fill="#3b3b5b" d="M320 360L416,343 441,353Z"/><path fill="#4b4668" d="M320 360L441,353 450,365Z"/><ellipse cx="320" cy="363" rx="110" ry="26" fill="none" stroke="#b99ec2" opacity=".5"/><ellipse cx="320" cy="362" rx="77" ry="18" fill="#343052" stroke="#d7b99a"/><ellipse cx="320" cy="362" rx="67" ry="14" fill="none" stroke="#938abf" stroke-dasharray="4 8"/>
-<ellipse cx="320" cy="357" rx="75" ry="18" fill="url(#aura)"/></g>
-<g class="energy-column" fill="url(#stream)"><path d="M290 364l11-166 2 166zm33 0 8-218 3 218zm20-2 10-134-3 134z"/></g>
-<g class="satellites"><use href="#prism" transform="translate(188 256) rotate(-23) scale(.25)"/><use href="#prism" transform="translate(438 202) rotate(23) scale(.33)"/><use href="#prism" transform="translate(240 135) rotate(-24) scale(.115)"/></g>
-<g class="levitating"><g transform="translate(321 213) rotate(11)"><use href="#prism"/></g>
-<g class="orbital-thread" fill="none" stroke="#f4cfaa"><path d="M256 223c-38 23-4 30 59 15s111-49 73-45" opacity=".95"/><path d="M253 228c-22 19 26 15 71 2s81-32 69-39" opacity=".45"/></g>
-<path class="glint" fill="#fff4e3" d="m342 144 2 10 9 2-9 2-2 10-2-10-9-2 9-2z"/></g>
-</svg></div></div>
-    </div>
-    <div class="legend-strip"><div><span class="legend-icon" aria-hidden="true">◇</span><div><strong>Class</strong><small>From your languages</small></div></div><div><span class="legend-icon" aria-hidden="true">✧</span><div><strong>Attributes</strong><small>From your activity</small></div></div><div><span class="legend-icon" aria-hidden="true">⬡</span><div><strong>Level</strong><small>From your XP</small></div></div></div>
-  </section>
-  <section id="loading" class="screen stage" hidden aria-labelledby="loading-title"><div class="panel state">
-    <div class="summon-gate" aria-hidden="true"><svg class="compass-mark" viewBox="0 0 80 80" aria-hidden="true" fill="none"><path d="m40 4 21 36-21 36-21-36z" stroke="currentColor"/><path d="m40 14 11 26-11 23-11-23z" fill="currentColor"/><path d="m12 40 10-4m36 0 10 4-10 4m-36 0-10-4" stroke="currentColor"/></svg></div><h2 id="loading-title" tabindex="-1">Forging your card</h2>
-    <div class="loading-lines" aria-hidden="true"><span></span><span></span></div>
-    <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
-    <button data-home>Try another username</button></div></section>
-  <section id="error" class="screen stage" hidden aria-labelledby="error-title"><div class="panel state">
-    <span id="error-icon" class="state-icon" aria-hidden="true"></span><h2 id="error-title" tabindex="-1"></h2><p id="error-desc"></p><button id="retry-search" hidden>Retry lookup</button><button data-home class="primary">Try another username</button></div></section>
+<body data-screen="landing" data-realm="camp">
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-sound" viewBox="0 0 12 12"><path d="M5 1h1v1h-1zM4 2h2v1h-2zM8 2h1v1h-1zM3 3h3v1h-3zM9 3h1v1h-1zM0 4h6v1h-6zM7 4h1v1h-1zM10 4h1v1h-1zM0 5h6v1h-6zM8 5h1v1h-1zM10 5h1v1h-1zM0 6h6v1h-6zM8 6h1v1h-1zM10 6h1v1h-1zM0 7h6v1h-6zM7 7h1v1h-1zM10 7h1v1h-1zM3 8h3v1h-3zM9 8h1v1h-1zM4 9h2v1h-2zM8 9h1v1h-1zM5 10h1v1h-1z"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 12 12"><path d="M5 1h1v1h-1zM4 2h2v1h-2zM3 3h3v1h-3zM0 4h6v1h-6zM7 4h1v1h-1zM10 4h1v1h-1zM0 5h6v1h-6zM8 5h2v1h-2zM0 6h6v1h-6zM8 6h2v1h-2zM0 7h6v1h-6zM7 7h1v1h-1zM10 7h1v1h-1zM3 8h3v1h-3zM4 9h2v1h-2zM5 10h1v1h-1z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 12 12"><path d="M2 1h3v1h-3zM7 1h3v1h-3zM2 2h3v1h-3zM7 2h3v1h-3zM2 3h3v1h-3zM7 3h3v1h-3zM2 4h3v1h-3zM7 4h3v1h-3zM2 5h3v1h-3zM7 5h3v1h-3zM2 6h3v1h-3zM7 6h3v1h-3zM2 7h3v1h-3zM7 7h3v1h-3zM2 8h3v1h-3zM7 8h3v1h-3zM2 9h3v1h-3zM7 9h3v1h-3zM2 10h3v1h-3zM7 10h3v1h-3z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 12 12"><path d="M2 1h2v1h-2zM2 2h4v1h-4zM2 3h6v1h-6zM2 4h8v1h-8zM2 5h9v1h-9zM2 6h9v1h-9zM2 7h8v1h-8zM2 8h6v1h-6zM2 9h4v1h-4zM2 10h2v1h-2z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 12 12"><path d="M3 2h1v1h-1zM8 2h1v1h-1zM2 3h2v1h-2zM8 3h2v1h-2zM1 4h2v1h-2zM9 4h2v1h-2zM0 5h2v1h-2zM10 5h2v1h-2zM0 6h2v1h-2zM10 6h2v1h-2zM1 7h2v1h-2zM9 7h2v1h-2zM2 8h2v1h-2zM8 8h2v1h-2zM3 9h1v1h-1zM8 9h1v1h-1z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 12 12"><path d="M3 1h4v1h-4zM2 2h6v1h-6zM1 3h2v1h-2zM7 3h2v1h-2zM1 4h2v1h-2zM7 4h2v1h-2zM1 5h2v1h-2zM7 5h2v1h-2zM1 6h2v1h-2zM7 6h2v1h-2zM2 7h6v1h-6zM3 8h6v1h-6zM7 9h3v1h-3zM8 10h3v1h-3zM9 11h1v1h-1z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 12 12"><path d="M1 1h2v1h-2zM9 1h2v1h-2zM1 2h3v1h-3zM8 2h3v1h-3zM2 3h3v1h-3zM7 3h3v1h-3zM3 4h6v1h-6zM4 5h4v1h-4zM4 6h4v1h-4zM3 7h6v1h-6zM2 8h3v1h-3zM7 8h3v1h-3zM1 9h3v1h-3zM8 9h3v1h-3zM1 10h2v1h-2zM9 10h2v1h-2z"/></symbol>
+    <symbol id="i-mark" viewBox="0 0 9 9"><path fill="#9be9a8" d="M7.06 0.06h.88v.88h-.88zM8.06 0.06h.88v.88h-.88zM6.06 1.06h.88v.88h-.88zM8.06 1.06h.88v.88h-.88zM5.06 2.06h.88v.88h-.88zM7.06 2.06h.88v.88h-.88zM4.06 3.06h.88v.88h-.88zM6.06 3.06h.88v.88h-.88zM3.06 4.06h.88v.88h-.88zM5.06 4.06h.88v.88h-.88zM4.06 5.06h.88v.88h-.88z"/><path fill="#39d353" d="M7.06 1.06h.88v.88h-.88zM6.06 2.06h.88v.88h-.88zM5.06 3.06h.88v.88h-.88zM4.06 4.06h.88v.88h-.88zM3.06 5.06h.88v.88h-.88z"/><path fill="#ffb55c" d="M2.06 5.06h.88v.88h-.88zM2.06 6.06h.88v.88h-.88zM3.06 6.06h.88v.88h-.88zM1.06 7.06h.88v.88h-.88zM0.06 8.06h.88v.88h-.88z"/><path fill="#1f9a48" d="M0.06 3.06h.88v.88h-.88zM0.06 4.06h.88v.88h-.88zM1.06 4.06h.88v.88h-.88zM1.06 5.06h.88v.88h-.88zM4.06 6.06h.88v.88h-.88zM3.06 7.06h.88v.88h-.88zM4.06 7.06h.88v.88h-.88zM5.06 7.06h.88v.88h-.88zM4.06 8.06h.88v.88h-.88zM5.06 8.06h.88v.88h-.88z"/></symbol>
+  </svg>
+  <canvas id="world" aria-hidden="true"></canvas>
+  <div class="dusk" aria-hidden="true"></div>
 
-    <section id="grimoire-closed" class="screen stage" hidden aria-labelledby="cover-name"><div class="cover state"><span class="seal" aria-hidden="true"><svg class="compass-mark" viewBox="0 0 80 80" aria-hidden="true" fill="none"><path d="m40 4 21 36-21 36-21-36z" stroke="currentColor"/><path d="m40 14 11 26-11 23-11-23z" fill="currentColor"/><path d="m12 40 10-4m36 0 10 4-10 4m-36 0-10-4" stroke="currentColor"/></svg></span><p class="eyebrow" id="cover-source">Character grimoire</p><h2 id="cover-name" tabindex="-1"></h2><button id="unseal-btn" class="primary">Unseal grimoire <span aria-hidden="true">→</span></button><button data-home>Try another username</button></div></section>
-    <section id="open-book" class="screen" hidden aria-labelledby="card-name">
-      <div class="actions"><button data-home aria-label="Forge a new character">← New</button><div><button id="share-btn">Copy link</button><button id="export-btn" class="primary">Export PNG</button></div></div>
-      <article id="character-card" class="sheet" aria-labelledby="card-name">
-        <div class="profile">
-          <header class="card-top"><span class="eyebrow">DevQuest</span><span class="badge" id="level-display"></span></header>
-          <div class="fighter-stage"><div class="portrait"><div id="avatar-container"></div></div></div>
-          <div class="identity"><h2 id="card-name" tabindex="-1"></h2><div id="class-badge" class="class-badge"></div>
-            <div class="xp"><div class="label-row"><strong>Level XP</strong><span id="xp-text"></span></div><div class="track"><i id="xp-bar-fill"></i></div><small><span id="xp-total"></span> total XP</small></div>
+  <header class="bar">
+    <a class="brand" href="?" id="home-link" aria-label="DevQuest, back to the start"><svg class="mark" aria-hidden="true"><use href="#i-mark"/></svg><span>DevQuest</span></a>
+    <form id="again-form" class="again" role="search" novalidate>
+      <label class="sr-only" for="again-input">Look up another GitHub username</label>
+      <input id="again-input" name="user" placeholder="Username" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="search">
+      <button class="tool" aria-label="Look up this username"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <p class="validation" role="alert"></p>
+    </form>
+    <div class="tools">
+      <button type="button" class="tool" id="sound"><svg class="icon" aria-hidden="true"><use href="#i-mute"/></svg></button>
+      <button type="button" class="tool" id="motion"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+      <a class="tool" href="https://github.com/deepz-dev/DevQuest" aria-label="Source code on GitHub" title="Source code on GitHub"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="landing" class="screen title" aria-labelledby="hero-title">
+      <h1 id="hero-title" tabindex="-1">One of them is you.</h1>
+      <p class="lead">Enter a GitHub username. Languages pick the hero, activity sets the level.</p>
+      <form id="username-form" novalidate>
+        <label class="sr-only" for="username-input">GitHub username</label>
+        <div class="entry">
+          <span class="at" aria-hidden="true">@</span>
+          <input id="username-input" name="user" placeholder="username" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go" aria-describedby="validation">
+          <button id="begin-btn" class="block primary">Find my hero</button>
+        </div>
+        <p id="validation" class="validation" role="alert"></p>
+      </form>
+      <p class="examples"><span>No sign-in needed. </span>Try <button type="button" data-example="torvalds">torvalds</button> or <button type="button" data-example="gaearon">gaearon</button>.</p>
+    </section>
+
+    <section id="loading" class="screen title" hidden aria-labelledby="loading-title">
+      <h2 id="loading-title" tabindex="-1"></h2>
+      <ul class="steps" id="steps">
+        <li data-step="user"><i aria-hidden="true"></i>Profile<span></span></li>
+        <li data-step="repos"><i aria-hidden="true"></i>Repositories<span></span></li>
+        <li data-step="events"><i aria-hidden="true"></i>Recent activity<span></span></li>
+      </ul>
+      <p id="found-level" class="found-level"></p>
+      <button type="button" data-home class="block" id="cancel-btn">Cancel</button>
+    </section>
+
+    <section id="error" class="screen title" hidden aria-labelledby="error-title">
+      <h2 id="error-title" tabindex="-1"></h2>
+      <p id="error-desc" class="lead"></p>
+      <form id="retry-form" novalidate>
+        <label class="sr-only" for="retry-input">GitHub username</label>
+        <div class="entry">
+          <span class="at" aria-hidden="true">@</span>
+          <input id="retry-input" name="user" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" enterkeyhint="go">
+          <button id="retry-btn" class="block primary">Try again</button>
+        </div>
+        <p id="retry-problem" class="validation" role="alert"></p>
+      </form>
+      <p class="examples"><button type="button" id="stand-in" data-example="torvalds">Meet torvalds meanwhile</button> <button type="button" data-home>Back to the campfire</button></p>
+    </section>
+
+    <div id="cast" class="cast" role="group" aria-label="The six classes"></div>
+    <p id="caption" class="caption"></p>
+
+    <section id="sheet" class="screen" hidden aria-labelledby="card-name">
+      <div class="slot" id="slot">
+        <button type="button" class="handle" id="handle"></button>
+        <svg class="skyline upright" viewBox="0 0 4 49" aria-hidden="true"></svg>
+        <svg class="skyline level" viewBox="0 0 49 4" aria-hidden="true"></svg>
+        <div class="slot-foot">
+          <button type="button" class="block" id="move-btn"><small>Signature move</small><span id="move-name"></span></button>
+          <button type="button" class="block" id="look-btn" aria-expanded="false" aria-controls="look-editor">Change look</button>
+          <p class="hint" id="hint">Drag to look around</p>
+        </div>
+      </div>
+      <article class="panel" id="panel" aria-labelledby="card-name">
+        <header class="nameplate">
+          <div class="who"><h2 id="card-name" tabindex="-1"></h2><p id="class-name"></p></div>
+          <p class="level"><span>Level</span><strong id="level"></strong></p>
+          <div class="xp"><div class="meter" id="xp-meter" aria-hidden="true"></div><p id="xp-text"></p></div>
+        </header>
+        <div class="book" id="book">
+          <div class="tabs" role="tablist" aria-label="Character sheet">
+            <button type="button" role="tab" id="tab-stats" aria-controls="page-stats" aria-selected="true">Stats</button>
+            <button type="button" role="tab" id="tab-class" aria-controls="page-class" aria-selected="false" tabindex="-1">Class</button>
+            <button type="button" role="tab" id="tab-activity" aria-controls="page-activity" aria-selected="false" tabindex="-1">Activity</button>
+            <button type="button" role="tab" id="tab-xp" aria-controls="page-xp" aria-selected="false" tabindex="-1">XP</button>
           </div>
-          <div class="loadout"><h3>Equipped</h3><div class="relics"></div></div>
+          <div class="page" role="tabpanel" id="page-stats" aria-labelledby="tab-stats" tabindex="0"></div>
+          <div class="page" role="tabpanel" id="page-class" aria-labelledby="tab-class" tabindex="0" hidden></div>
+          <div class="page" role="tabpanel" id="page-activity" aria-labelledby="tab-activity" tabindex="0" hidden></div>
+          <div class="page" role="tabpanel" id="page-xp" aria-labelledby="tab-xp" tabindex="0" hidden></div>
         </div>
-        <div class="breakdown">
-          <section class="folio" id="page-stats"><h3 tabindex="-1">Attributes</h3><div id="attributes"></div></section>
-          <section class="folio" id="page-origin" hidden><h3 tabindex="-1">Origins</h3><p id="origin-desc"></p><p class="inset" id="passive-bonus"></p></section>
-          <section class="folio" id="page-languages" hidden><h3 tabindex="-1">Top languages</h3><div id="top-languages"></div></section>
-          <section class="folio" id="page-records" hidden><h3 tabindex="-1">Field record</h3><dl id="records"></dl></section>
-          <section class="folio" id="page-quest" hidden><h3 tabindex="-1">Quest log</h3><select id="quest-entry" aria-label="Inspect recent event"></select><ol id="quest-log"></ol></section>
-          <section class="folio" id="page-guide" hidden><h3 tabindex="-1">Stat guide</h3><select id="guide-stat" aria-label="Inspect attribute"></select><p id="guide-evidence"></p><p id="guide-desc"></p></section>
-          <section class="folio" id="page-xp" hidden><h3 tabindex="-1">XP ledger</h3><dl id="xp-ledger"></dl><p>Based on up to 100 public repos and 100 recent events.</p></section>
-          <section class="folio" id="page-lore" hidden><h3 tabindex="-1">Soul echo</h3><p id="soul-echo"></p><h4>Rune glossary</h4><p>Grimoires are repos. Incantations are languages. Rituals are pull requests.</p><h4>Active auras</h4><p>Caffeine Resonance · Streak Flame · Open Source Ward</p></section>
-          <nav class="folio-nav" aria-label="Character sheet pages"><button id="prev-page" aria-label="Previous page">←</button><select id="page-select" aria-label="Character sheet page"></select><button id="turn-page" aria-label="Next page">→</button></nav>
-        </div>
+        <section class="look" id="look-editor" aria-labelledby="look-title" hidden>
+          <h3 id="look-title" tabindex="-1">Change look</h3>
+          <p class="look-note">Colors were picked from the username. Set your own and the link will remember them.</p>
+          <div id="look-options"></div>
+        </section>
+        <footer class="panel-foot">
+          <div class="foot-main"><button type="button" class="block primary" id="card-btn">Make a card</button><button type="button" class="block" id="share-btn">Copy link</button></div>
+          <div class="foot-look" hidden><button type="button" class="block primary" id="look-done">Done</button><button type="button" class="block" id="look-reset">Use original</button></div>
+          <p id="action-status" role="status"></p>
+        </footer>
       </article>
-      <p id="action-status" role="status"></p>
-  </section>
-</main>
-<footer class="foot"><span>DevQuest</span><span>Built on public GitHub data</span></footer>
-<div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
-</body></html>
+    </section>
+  </main>
+
+  <dialog id="card-dialog" class="card-dialog" aria-labelledby="card-title">
+    <div class="card-head"><h2 id="card-title" tabindex="-1">Your card</h2><button type="button" class="tool" id="card-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="card-frame"><img id="card-image" width="1080" height="1350" alt=""></div>
+    <div class="card-actions"><a class="block primary" id="card-download">Download PNG</a><button type="button" class="block" id="card-copy">Copy image</button><p id="card-status" role="status"></p></div>
+  </dialog>
+
+  <div id="live-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <noscript><p class="noscript">DevQuest draws its heroes with JavaScript. Turn it on to meet them.</p></noscript>
+</body>
+</html>
