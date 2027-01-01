@@ -127,5 +127,3 @@ Level one starts at zero. Subsequent level thresholds use `floor(100 × level^1.
 
 ---
 
-## License
-MIT — build your legend freely.
