@@ -37,10 +37,10 @@ Then visit `http://localhost:5500`.
 ## Step 2 — Test the Flow
 
 1. On the landing screen, enter a GitHub username (e.g., `torvalds`).
-2. Click **Begin Quest**.
-3. Watch the loading sequence as it fetches public data from the GitHub API.
-4. View the generated character card, stats, and class origin!
-5. Try clicking **Copy Link** to share the result, or **Export PNG** to save the card.
+2. Click **Find my hero**.
+3. Watch three squares fill as the profile, repositories and recent activity arrive from the GitHub API.
+4. Meet the hero in its realm and read the character sheet beside it. Drag the hero to look around.
+5. Try clicking **Copy link** to share the result, or **Make a card** to save it as a PNG.
 
 ---
 
@@ -48,6 +48,7 @@ Then visit `http://localhost:5500`.
 
 | Problem | Fix |
 |---|---|
-| Quest Failed: "Username not found" | Double check the spelling of the GitHub username. |
-| Rate Limit Reached | Unauthenticated GitHub API requests are limited to 60 per hour. Wait a bit, or connect from a different IP address. |
-| Avatars aren't rendering on Export PNG | The SVG relies on `html2canvas`. In some browsers, nested SVGs can fail to render. We use inline SVGs which should be highly compatible. |
+| "Nobody here by that name." | Double check the spelling of the GitHub username. |
+| "GitHub needs a breather." | Unauthenticated GitHub API requests are limited to 60 per hour. Wait a bit, or connect from a different IP address. |
+| The scene looks flat and nothing moves | The browser has no WebGL2, so DevQuest draws a still version instead. Turn on hardware acceleration in the browser's settings. |
+| Old colors or layout after an update | Reload with **Ctrl+F5** (**Cmd+Shift+R** on a Mac) to replace cached files. |

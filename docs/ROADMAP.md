@@ -21,6 +21,9 @@ This document tracks the evolution of DevQuest from architectural concept to a p
 - [x] Loading animations and simulated message sequences.
 - [x] Dynamic stat bars and card slide-up transitions.
 - [x] PNG Card Export integration (html2canvas).
+- [x] Six voxel heroes, a campfire and a realm for each class, replacing the SVG avatars.
+- [x] Look editor with shareable look codes.
+- [x] Card drawn directly on a canvas, replacing html2canvas.
 
 ---
 

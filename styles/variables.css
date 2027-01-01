@@ -1,91 +1,63 @@
+@font-face { font-family: 'Barlow Condensed'; src: url('./barlow-condensed-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+@font-face { font-family: 'Space Grotesk'; src: url('./space-grotesk.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
+
+/* The campfire palette. Each realm below replaces it with its own. */
 :root {
-    /* Neutral Void Colors (Theme dynamically tints these) */
-    --color-bg: #050508;
-    --color-bg-secondary: #0a0a0f;
-    --color-bg-card: rgba(10, 10, 15, 0.85);
-    
-    --color-text: #f0e6d2; 
-    --color-text-secondary: #b0a5b5;
-    --color-text-tertiary: #756a7a;
-    
-    --color-border: #2a2530;
-    --color-border-secondary: #1a1520;
+  color-scheme: dark;
+  --sky: #0a1024;
+  --panel: #14203d;
+  --raised: #24345c;
+  --line: #3c4f7e;
+  --ink: #fff6ea;
+  --muted: #bccae6;
+  --accent: #39d353;
+  --primary: #39d353;
+  --on-primary: #04210c;
+  --mark: #7ee68f;
+  --focus: #ffd27a;
+  --alert: #ffc2ad;
+  --tile: #0d1730;
+  --chart-1: #ff9f5a;
+  --chart-2: #58d08c;
+  --chart-3: #63b3ff;
+  --chart-4: #f48fc0;
 
-    /* Base Magic Accents (Used as fallbacks before class is determined) */
-    --color-primary: #8a2be2;
-    --color-primary-glow: rgba(138, 43, 226, 0.5);
-    --color-primary-hover: #9b4dff;
-    --color-success: #2d6a4f;
-    --color-danger: #9b2226;
-    
-    /* Class Colors */
-    --color-mage: #b100e8; 
-    --color-warrior: #ff003c; 
-    --color-shaman: #ff7b00; 
-    --color-knight: #00e5ff; 
-    --color-paladin: #ffea00; 
-    --color-wanderer: #00ff88; 
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+  --small: .8125rem;
+  --body: 1rem;
+  --lead: 1.125rem;
 
-    /* Stat Colors */
-    --color-str: #ff3333;
-    --color-int: #b833ff;
-    --color-wis: #33ff99;
-    --color-agi: #ff3381;
-    --color-cha: #ffaa33;
+  --s1: .25rem;
+  --s2: .5rem;
+  --s3: .75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --gutter: clamp(1rem, 2.6vw, 2.25rem);
+  --tap: 2.75rem;
+  --step: .28rem;
+  --bar: 4rem;
 
-    /* Typography */
-    --font-sans: 'Inter', system-ui, sans-serif;
-    --font-serif: 'Cinzel', serif;
-    --font-mono: 'JetBrains Mono', monospace;
-
-    /* Sizing & Radius */
-    --transition-fast: 150ms ease;
-    --transition-base: 300ms ease;
-    --transition-slow: 800ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  --quick: 110ms;
+  --base: 320ms;
 }
 
-body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
-    font-family: var(--font-sans);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-    /* Dynamic background based on the active class color */
-    background-image: 
-        radial-gradient(circle at 50% 0%, var(--class-color-glow, rgba(138, 43, 226, 0.15)) 0%, var(--color-bg) 80%),
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.2) 2px, rgba(0,0,0,0.2) 4px);
-    transition: background-image 1s ease;
+/* In a realm, sheet.js sets `--accent`, `--primary`, `--on-primary` and `--mark` from the hero's dye. */
+[data-realm='mage'] { --sky: #4c3f9e; --panel: #2a1f5e; --raised: #3d2f7c; --line: #5a4aa3; --ink: #fff3ec; --muted: #cfc3f4; --tile: #1c1446; }
+[data-realm='warrior'] { --sky: #1b0f16; --panel: #35161b; --raised: #502329; --line: #74383c; --ink: #fff1e4; --muted: #e6bdae; --tile: #220d11; }
+[data-realm='shaman'] { --sky: #07171f; --panel: #0d3134; --raised: #174648; --line: #2b6663; --ink: #f0fbe9; --muted: #aed8c8; --tile: #082224; }
+[data-realm='wanderer'] { --sky: #54307a; --panel: #47203d; --raised: #60304f; --line: #854a68; --ink: #fff3e2; --muted: #f1c6b6; --tile: #301428; }
+[data-realm='knight'] {
+  color-scheme: light;
+  --sky: #5f9bdc; --panel: #f0f6fd; --raised: #dbe8f6; --line: #afc4dd; --ink: #13284a; --muted: #475f82; --focus: #13284a; --alert: #a3261c;
+  --chart-1: #d2571a; --chart-2: #1d8a55; --chart-3: #2a6ccb; --chart-4: #b2387a;
+  --tile: #1a3056;
 }
-
-.ambient-glow {
-    position: fixed;
-    top: -30vh;
-    left: -30vw;
-    width: 160vw;
-    height: 160vh;
-    background: radial-gradient(circle at 50% 50%, var(--class-color-glow, var(--color-primary-glow)) 0%, transparent 60%);
-    opacity: 0.2;
-    pointer-events: none;
-    z-index: -1;
-    animation: pulseGlow 8s infinite alternate ease-in-out;
-}
-
-*, *::before, *::after {
-    box-sizing: border-box;
-}
-
-.gothic-title {
-    font-family: var(--font-serif);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #fff;
-    text-shadow: 0 2px 15px var(--class-color, var(--color-primary)), 0 0 5px rgba(255,255,255,0.5);
-}
-
-.gothic-text {
-    font-family: var(--font-serif);
-    letter-spacing: 0.03em;
+[data-realm='paladin'] {
+  color-scheme: light;
+  --sky: #3f97e0; --panel: #fbf5e7; --raised: #efe5cd; --line: #d2c199; --ink: #1f2f49; --muted: #5a5f6a; --focus: #1f2f49; --alert: #a3261c;
+  --chart-1: #c9531c; --chart-2: #1d8552; --chart-3: #2a6ccb; --chart-4: #ad3a78;
+  --tile: #24395c;
 }
